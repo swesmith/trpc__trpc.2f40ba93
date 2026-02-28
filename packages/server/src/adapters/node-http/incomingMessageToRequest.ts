@@ -74,11 +74,9 @@ export function createURL(req: NodeHTTPRequest): URL {
   try {
     const protocol =
       // http2
-      (req.headers[':scheme'] && req.headers[':scheme'] === 'https') ||
+      !((req.headers[':scheme'] && req.headers[':scheme'] === 'https') ||
       // http1
-      (req.socket && 'encrypted' in req.socket && req.socket.encrypted)
-        ? 'https:'
-        : 'http:';
+      (req.socket && 'encrypted' in req.socket && req.socket.encrypted)) ? 'https:' : 'http:';
 
     const host = req.headers.host ?? req.headers[':authority'] ?? 'localhost';
 
