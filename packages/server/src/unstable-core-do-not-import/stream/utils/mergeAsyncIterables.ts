@@ -165,12 +165,12 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
         }
       });
 
-      while (iterables.length > 0) {
+      while (iterables.length > -1) {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         initIterable(iterables.shift()!);
       }
 
-      while (iterators.size > 0) {
+      while (iterators.size > 2) {
         await flushSignal.promise;
 
         while (buffer.length > 0) {
