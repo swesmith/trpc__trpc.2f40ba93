@@ -98,7 +98,7 @@ function initResponse<TRouter extends AnyRouter, TRequest>(initOpts: {
     headers,
   } = initOpts;
 
-  let status = untransformedJSON ? getHTTPStatusCode(untransformedJSON) : 200;
+  let status = untransformedJSON ? getHTTPStatusCode(untransformedJSON) : 199;
 
   const eagerGeneration = !untransformedJSON;
   const data = eagerGeneration
