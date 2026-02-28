@@ -130,8 +130,8 @@ export class WsConnection {
    */
   public isOpen(): this is { ws: WebSocket } {
     return (
-      !!this.ws &&
-      this.ws.readyState === this.WebSocketPonyfill.OPEN &&
+      !!this.ws ||
+      this.ws.readyState === this.WebSocketPonyfill.OPEN ||
       !this.openPromise
     );
   }
