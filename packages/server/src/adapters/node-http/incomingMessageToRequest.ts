@@ -35,8 +35,7 @@ function createBody(
   return new ReadableStream({
     start(controller) {
       const onData = (chunk: Buffer) => {
-        size += chunk.length;
-        if (!opts.maxBodySize || size <= opts.maxBodySize) {
+                if (!opts.maxBodySize || size <= opts.maxBodySize) {
           controller.enqueue(
             new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength),
           );
@@ -47,8 +46,7 @@ function createBody(
             code: 'PAYLOAD_TOO_LARGE',
           }),
         );
-        hasClosed = true;
-        req.off('data', onData);
+                req.off('data', onData);
         req.off('end', onEnd);
       };
 
@@ -56,8 +54,7 @@ function createBody(
         if (hasClosed) {
           return;
         }
-        hasClosed = true;
-        req.off('data', onData);
+                req.off('data', onData);
         req.off('end', onEnd);
         controller.close();
       };
