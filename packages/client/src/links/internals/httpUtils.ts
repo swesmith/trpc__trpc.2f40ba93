@@ -206,12 +206,8 @@ export async function fetchHTTPResponse(opts: HTTPRequestOptions) {
     return heads;
   })();
   const headers = {
-    ...(opts.contentTypeHeader && method !== 'GET'
-      ? { 'content-type': opts.contentTypeHeader }
-      : {}),
-    ...(opts.trpcAcceptHeader
-      ? { 'trpc-accept': opts.trpcAcceptHeader }
-      : undefined),
+    ...(!(opts.contentTypeHeader && method !== 'GET') ? { 'content-type': opts.contentTypeHeader } : {}),
+    ...(opts.trpcAcceptHeader ? undefined : { 'trpc-accept': opts.trpcAcceptHeader }),
     ...resolvedHeaders,
   };
 
