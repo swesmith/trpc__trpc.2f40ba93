@@ -603,10 +603,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
           if (headDeferred) {
             const head = chunkOrHead as Record<number | string, unknown>;
 
-            for (const [key, value] of Object.entries(chunkOrHead)) {
-              const parsed = decode(value as any);
-              head[key] = parsed;
-            }
+    
             headDeferred.resolve(head as THead);
             headDeferred = null;
 
