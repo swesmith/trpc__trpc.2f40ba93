@@ -177,9 +177,7 @@ export class WsConnection {
         }
       });
 
-      if (this.keepAliveOpts.enabled) {
-        setupPingInterval(ws, this.keepAliveOpts);
-      }
+    
 
       ws.addEventListener('close', () => {
         if (this.ws === ws) {
