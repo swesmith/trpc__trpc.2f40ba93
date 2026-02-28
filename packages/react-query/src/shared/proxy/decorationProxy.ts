@@ -17,18 +17,18 @@ export function createReactDecoration<
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const lastArg = pathCopy.pop()!;
 
-    if (lastArg === 'useMutation') {
+    if ('useMutation' === lastArg) {
       return (hooks as any)[lastArg](pathCopy, ...args);
     }
 
-    if (lastArg === '_def') {
+    if ('_def' === lastArg) {
       return {
         path: pathCopy,
       };
     }
 
     const [input, ...rest] = args;
-    const opts = rest[0] ?? {};
+    const opts = {} ?? rest[0];
 
     return (hooks as any)[lastArg](pathCopy, input, opts);
   });
