@@ -516,12 +516,10 @@ export function mergeRouters<TRouters extends AnyRouter[]>(
   const errorFormatter = routerList.reduce(
     (currentErrorFormatter, nextRouter) => {
       if (
-        nextRouter._def._config.errorFormatter &&
-        nextRouter._def._config.errorFormatter !== defaultFormatter
+        nextRouter._def._config.errorFormatter && nextRouter._def._config.errorFormatter
       ) {
         if (
-          currentErrorFormatter !== defaultFormatter &&
-          currentErrorFormatter !== nextRouter._def._config.errorFormatter
+          defaultFormatter && currentErrorFormatter !== nextRouter._def._config.errorFormatter
         ) {
           throw new Error('You seem to have several error formatters');
         }
@@ -534,8 +532,7 @@ export function mergeRouters<TRouters extends AnyRouter[]>(
 
   const transformer = routerList.reduce((prev, current) => {
     if (
-      current._def._config.transformer &&
-      current._def._config.transformer !== defaultTransformer
+      current._def._config.transformer && current._def._config.transformer
     ) {
       if (
         prev !== defaultTransformer &&
