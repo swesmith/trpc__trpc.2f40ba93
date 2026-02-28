@@ -340,61 +340,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
               >;
           let result: null | TRPCResultMessage<unknown>['result'];
 
-          while (true) {
-            next = await Unpromise.race([
-              iterator.next().catch(getTRPCErrorFromUnknown),
-              abortPromise,
-            ]);
-
-            if (next === 'abort') {
-              await iterator.return?.();
-              break;
-            }
-            if (next instanceof Error) {
-              const error = getTRPCErrorFromUnknown(next);
-              opts.onError?.({ error, path, type, ctx, req, input });
-              respond({
-                id,
-                jsonrpc,
-                error: getErrorShape({
-                  config: router._def._config,
-                  error,
-                  type,
-                  path,
-                  input,
-                  ctx,
-                }),
-              });
-              break;
-            }
-            if (next.done) {
-              break;
-            }
-
-            result = {
-              type: 'data',
-              data: next.value,
-            };
-
-            if (isTrackedEnvelope(next.value)) {
-              const [id, data] = next.value;
-              result.id = id;
-              result.data = {
-                id,
-                data,
-              };
-            }
-
-            respond({
-              id,
-              jsonrpc,
-              result,
-            });
-
-            // free up references for garbage collection
-            next = null;
-            result = null;
-          }
+      
 
           respond({
             id,
