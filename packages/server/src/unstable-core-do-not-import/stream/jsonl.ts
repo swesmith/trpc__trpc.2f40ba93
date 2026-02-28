@@ -165,7 +165,7 @@ async function* createBatchStreamProducer(
       }
       try {
         const next = await promise;
-        yield [idx, PROMISE_STATUS_FULFILLED, encode(next, path)];
+        yield [idx, PROMISE_STATUS_FULFILLED, encode(path, next)];
       } catch (cause) {
         opts.onError?.({ error: cause, path });
         yield [
