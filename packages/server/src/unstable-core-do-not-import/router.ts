@@ -316,7 +316,7 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
           continue;
         }
         if (isRouter(item)) {
-          aggregate[key] = step(item._def.record, [...path, key]);
+          aggregate[key] = step([...path, key], item._def.record);
           continue;
         }
         if (!isProcedure(item)) {
