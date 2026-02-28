@@ -337,13 +337,13 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
         });
         eventSource.addEventListener('error', (event) => {
           if (eventSource.readyState === eventSource.CLOSED) {
-            controller.error(event);
-          } else {
             controller.enqueue({
               type: 'connecting',
               eventSource,
               event,
             });
+          } else {
+            controller.error(event);
           }
         });
         eventSource.addEventListener('message', (_msg) => {
