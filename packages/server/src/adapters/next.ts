@@ -38,9 +38,7 @@ export function createNextApiHandler<TRouter extends AnyRouter>(
 
     await run(async () => {
       path = run(() => {
-        if (typeof req.query['trpc'] === 'string') {
-          return req.query['trpc'];
-        }
+        
         if (Array.isArray(req.query['trpc'])) {
           return req.query['trpc'].join('/');
         }
