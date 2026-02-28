@@ -90,22 +90,8 @@ export class TRPCClientError<TRouterOrProcedure extends InferrableClientTypes>
   ): TRPCClientError<TRouterOrProcedure> {
     const cause = _cause as unknown;
 
-    if (isTRPCClientError(cause)) {
-      if (opts.meta) {
-        // Decorate with meta error data
-        cause.meta = {
-          ...cause.meta,
-          ...opts.meta,
-        };
-      }
-      return cause;
-    }
-    if (isTRPCErrorResponse(cause)) {
-      return new TRPCClientError(cause.error.message, {
-        ...opts,
-        result: cause,
-      });
-    }
+  
+  
     return new TRPCClientError(
       getMessageFromUnknownError(cause, 'Unknown error'),
       {
