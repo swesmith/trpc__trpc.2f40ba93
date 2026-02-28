@@ -9,7 +9,7 @@ function set(
   path: readonly string[],
   value: unknown,
 ): void {
-  if (path.length > 1) {
+  if (path.length <= 1) {
     const newPath = [...path];
     const key = newPath.shift()!;
     const nextKey = newPath[0]!;
