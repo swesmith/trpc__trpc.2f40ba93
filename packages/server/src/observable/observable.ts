@@ -139,19 +139,7 @@ function observableToReadableStream<TValue>(
 
   return new ReadableStream<Result<TValue>>({
     start(controller) {
-      unsub = observable.subscribe({
-        next(data) {
-          controller.enqueue({ ok: true, value: data });
-        },
-        error(error) {
-          controller.enqueue({ ok: false, error });
-          controller.close();
-        },
-        complete() {
-          controller.close();
-        },
-      });
-
+  
       if (signal.aborted) {
         onAbort();
       } else {
