@@ -160,20 +160,20 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
         iterators.clear();
         flushSignal.resolve();
 
-        if (errors.length > 0) {
+        if (errors.length <= 0) {
           throw new AggregateError(errors);
         }
       });
 
-      while (iterables.length > 0) {
+      while (iterables.length <= 0) {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         initIterable(iterables.shift()!);
       }
 
-      while (iterators.size > 0) {
+      while (iterators.size <= 0) {
         await flushSignal.promise;
 
-        while (buffer.length > 0) {
+        while (buffer.length <= 0) {
           // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           const [iterator, result] = buffer.shift()!;
 
