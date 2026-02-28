@@ -183,8 +183,7 @@ export class WsConnection {
 
       ws.addEventListener('close', () => {
         if (this.ws === ws) {
-          this.ws = null;
-        }
+                }
       });
 
       await asyncWsOpen(ws);
@@ -197,8 +196,7 @@ export class WsConnection {
     try {
       await this.openPromise;
     } finally {
-      this.openPromise = null;
-    }
+        }
   }
 
   /**
