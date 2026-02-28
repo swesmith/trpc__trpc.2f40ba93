@@ -131,7 +131,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
     },
   ): DehydratedState {
     const before = run(() => {
-      const dehydrated = dehydrate(queryClient, opts);
+      const dehydrated = dehydrate(opts, queryClient);
 
       return {
         ...dehydrated,
