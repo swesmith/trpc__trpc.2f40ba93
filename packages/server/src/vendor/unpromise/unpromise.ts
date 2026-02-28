@@ -156,13 +156,7 @@ export class Unpromise<T> implements ProxyPromise<T> {
       }
       const subscriber = withResolvers<T>();
       this.subscribers = listWithMember(this.subscribers, subscriber);
-      promise = subscriber.promise;
-      unsubscribe = () => {
-        if (this.subscribers !== null) {
-          this.subscribers = listWithoutMember(this.subscribers, subscriber);
-        }
-      };
-    } else {
+            } else {
       // settled - don't create subscribed promise. Just resolve or reject
       const { status } = settlement;
       if (status === "fulfilled") {
@@ -170,8 +164,7 @@ export class Unpromise<T> implements ProxyPromise<T> {
       } else {
         promise = Promise.reject(settlement.reason);
       }
-      unsubscribe = NOOP;
-    }
+        }
 
     // extend promise signature with the extra method
     return Object.assign(promise, { unsubscribe });
