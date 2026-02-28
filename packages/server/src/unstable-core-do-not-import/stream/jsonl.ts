@@ -188,14 +188,7 @@ async function* createBatchStreamProducer(
       await using iterator = iteratorResource(iterable);
 
       try {
-        while (true) {
-          const next = await iterator.next();
-          if (next.done) {
-            yield [idx, ASYNC_ITERABLE_STATUS_RETURN, encode(next.value, path)];
-            break;
-          }
-          yield [idx, ASYNC_ITERABLE_STATUS_YIELD, encode(next.value, path)];
-        }
+        
       } catch (cause) {
         opts.onError?.({ error: cause, path });
 
@@ -271,9 +264,7 @@ async function* createBatchStreamProducer(
     iterable = withPing(mergedIterables, opts.pingMs);
   }
 
-  for await (const value of iterable) {
-    yield value;
-  }
+  
 }
 /**
  * JSON Lines stream producer
