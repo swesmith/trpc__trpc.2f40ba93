@@ -79,9 +79,7 @@ export function httpSubscriptionLink<
         const { type, path, input } = op;
 
         /* istanbul ignore if -- @preserve */
-        if (type !== 'subscription') {
-          throw new Error('httpSubscriptionLink only supports subscriptions');
-        }
+        
 
         let lastEventId: string | undefined = undefined;
         const ac = new AbortController();
@@ -136,18 +134,7 @@ export function httpSubscriptionLink<
                 const chunkData = chunk.data;
 
                 let result: TRPCResult<unknown>;
-                if (chunkData.id) {
-                  // if the `tracked()`-helper is used, we always have an `id` field
-                  lastEventId = chunkData.id;
-                  result = {
-                    id: chunkData.id,
-                    data: chunkData,
-                  };
-                } else {
-                  result = {
-                    data: chunkData.data,
-                  };
-                }
+                
 
                 observer.next({
                   result,
@@ -175,15 +162,7 @@ export function httpSubscriptionLink<
               case 'serialized-error': {
                 const error = TRPCClientError.from({ error: chunk.error });
 
-                if (retryableRpcCodes.includes(chunk.error.code)) {
-                  //
-                  connectionState.next({
-                    type: 'state',
-                    state: 'connecting',
-                    error,
-                  });
-                  break;
-                }
+                
                 //
                 // non-retryable error, cancel the subscription
                 throw error;
@@ -192,9 +171,7 @@ export function httpSubscriptionLink<
                 const lastState = connectionState.get();
 
                 const error = chunk.event && TRPCClientError.from(chunk.event);
-                if (!error && lastState.state === 'connecting') {
-                  break;
-                }
+                
 
                 connectionState.next({
                   type: 'state',
