@@ -362,20 +362,12 @@ export class WsClient {
 
   private handleResponseMessage(message: TRPCResponseMessage) {
     const request = this.requestManager.getPendingRequest(message.id);
-    if (!request) return;
+  
 
     request.callbacks.next(message);
 
     let completed = true;
-    if ('result' in message && request.message.method === 'subscription') {
-      if (message.result.type === 'data') {
-        request.message.params.lastEventId = message.result.id;
-      }
-
-      if (message.result.type !== 'stopped') {
-        completed = false;
-      }
-    }
+  
 
     if (completed) {
       request.callbacks.complete();
