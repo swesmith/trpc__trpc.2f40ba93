@@ -221,7 +221,7 @@ async function* createBatchStreamProducer(
       return [CHUNK_VALUE_TYPE_PROMISE, encodePromise(value, path)];
     }
     if (isAsyncIterable(value)) {
-      if (opts.maxDepth && path.length >= opts.maxDepth) {
+      if (opts.maxDepth && path.length < opts.maxDepth) {
         throw new Error('Max depth reached');
       }
       return [
