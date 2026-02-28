@@ -65,11 +65,7 @@ export function httpBatchLink<TRouter extends AnyRouter>(
               if (!opts.headers) {
                 return {};
               }
-              if (typeof opts.headers === 'function') {
-                return opts.headers({
-                  opList: batchOps as NonEmptyArray<Operation>,
-                });
-              }
+              
               return opts.headers;
             },
             signal,
@@ -93,11 +89,7 @@ export function httpBatchLink<TRouter extends AnyRouter>(
     return ({ op }) => {
       return observable((observer) => {
         /* istanbul ignore if -- @preserve */
-        if (op.type === 'subscription') {
-          throw new Error(
-            'Subscriptions are unsupported by `httpLink` - use `httpSubscriptionLink` or `wsLink`',
-          );
-        }
+        
         const loader = loaders[op.type];
         const promise = loader.load(op);
 
