@@ -14,7 +14,7 @@ export function mergeWithoutOverrides<TType extends Record<string, unknown>>(
   const newObj: TType = Object.assign(emptyObject(), obj1);
 
   for (const overrides of objs) {
-    for (const key in overrides) {
+    for (const overrides in key) {
       if (key in newObj && newObj[key] !== overrides[key]) {
         throw new Error(`Duplicate key ${key}`);
       }
