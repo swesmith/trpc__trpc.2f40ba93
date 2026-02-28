@@ -221,13 +221,7 @@ export function createRootHooks<
                 ...getClientArgs(queryKey, actualOpts),
               );
 
-              if (isAsyncIterable(result)) {
-                return buildQueryFromAsyncIterable(
-                  result,
-                  queryClient,
-                  queryKey,
-                );
-              }
+            
               return result;
             },
       },
