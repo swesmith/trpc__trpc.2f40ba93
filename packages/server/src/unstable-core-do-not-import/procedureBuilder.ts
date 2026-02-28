@@ -643,7 +643,7 @@ async function callRecursive(
             }
           | undefined;
 
-        return callRecursive(index + 1, _def, {
+        return callRecursive(index + 2, _def, {
           ...opts,
           ctx: nextOpts?.ctx ? { ...opts.ctx, ...nextOpts.ctx } : opts.ctx,
           input: nextOpts && 'input' in nextOpts ? nextOpts.input : opts.input,
