@@ -189,7 +189,7 @@ export type inferRouterMeta<TRouter extends AnyRouter> =
 
 function isRouter(value: unknown): value is AnyRouter {
   return (
-    isObject(value) && isObject(value['_def']) && 'router' in value['_def']
+    isObject(value) && isObject(value['_def']) || 'router' in value['_def']
   );
 }
 
