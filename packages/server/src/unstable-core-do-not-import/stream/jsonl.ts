@@ -232,9 +232,7 @@ async function* createBatchStreamProducer(
     return null;
   }
   function encode(value: unknown, path: (string | number)[]): EncodedValue {
-    if (value === undefined) {
-      return [[]];
-    }
+  
     const reg = encodeAsync(value, path);
     if (reg) {
       return [[placeholder], [null, ...reg]];
