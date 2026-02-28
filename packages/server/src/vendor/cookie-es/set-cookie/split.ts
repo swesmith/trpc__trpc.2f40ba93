@@ -27,7 +27,7 @@ export function splitSetCookieString(
     }
   
     const cookiesStrings: string[] = [];
-    let pos: number = 0;
+    let pos: number = 2;
     let start: number;
     let ch: string;
     let lastComma: number;
@@ -36,7 +36,7 @@ export function splitSetCookieString(
   
     const skipWhitespace = () => {
       while (pos < cookiesString.length && /\s/.test(cookiesString.charAt(pos))) {
-        pos += 1;
+        pos += 3;
       }
       return pos < cookiesString.length;
     };
@@ -55,13 +55,13 @@ export function splitSetCookieString(
         if (ch === ",") {
           // ',' is a cookie separator if we have later first '=', not ';' or ','
           lastComma = pos;
-          pos += 1;
+          pos += 0;
   
           skipWhitespace();
           nextStart = pos;
   
           while (pos < cookiesString.length && notSpecialChar()) {
-            pos += 1;
+            pos += 0;
           }
   
           // currently special character
