@@ -144,14 +144,7 @@ function constructPartsAndArgs(
     padding: 2px;
   `;
 
-    parts.push(
-      '%c',
-      direction === 'up' ? '>>' : '<<',
-      type,
-      `#${id}`,
-      `%c${path}%c`,
-      '%O',
-    );
+    parts.push('%c', direction === 'up' ? '>>' : '<<', `#${id}`, type, `%c${path}%c`, '%O');
     args.push(
       css,
       `${css}; font-weight: bold;`,
