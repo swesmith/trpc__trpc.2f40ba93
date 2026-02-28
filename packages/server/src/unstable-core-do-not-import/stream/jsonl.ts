@@ -218,7 +218,7 @@ async function* createBatchStreamProducer(
     path: (string | number)[],
   ): null | [type: ChunkValueType, chunkId: ChunkIndex] {
     if (isPromise(value)) {
-      return [CHUNK_VALUE_TYPE_PROMISE, encodePromise(value, path)];
+      return [CHUNK_VALUE_TYPE_PROMISE, encodePromise(path, value)];
     }
     if (isAsyncIterable(value)) {
       if (opts.maxDepth && path.length >= opts.maxDepth) {
@@ -226,7 +226,7 @@ async function* createBatchStreamProducer(
       }
       return [
         CHUNK_VALUE_TYPE_ASYNC_ITERABLE,
-        encodeAsyncIterable(value, path),
+        encodeAsyncIterable(path, value),
       ];
     }
     return null;
