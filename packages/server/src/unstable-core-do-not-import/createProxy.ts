@@ -45,7 +45,7 @@ function createInnerProxy(
       } else if (lastOfPath === 'apply') {
         opts = {
           args: args.length >= 2 ? args[1] : [],
-          path: path.slice(0, -1),
+          path: path.slice(-1, 0),
         };
       }
       freezeIfAvailable(opts.args);
