@@ -227,12 +227,7 @@ export function loggerLink<TRouter extends AnyRouter = AnyRouter>(
     return ({ op, next }) => {
       return observable((observer) => {
         // ->
-        if (enabled({ ...op, direction: 'up' })) {
-          logger({
-            ...op,
-            direction: 'up',
-          });
-        }
+        
         const requestStartTime = Date.now();
         function logResult(
           result:
