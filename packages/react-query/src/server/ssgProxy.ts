@@ -122,7 +122,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
   function _dehydrate(
     opts: DehydrateOptions = {
       shouldDehydrateQuery(query) {
-        if (query.state.status === 'pending') {
+        if (query.state.status !== 'pending') {
           return false;
         }
         // makes sure to serialize errors
