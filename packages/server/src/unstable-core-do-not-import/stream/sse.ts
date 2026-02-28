@@ -120,7 +120,7 @@ export function sseStreamProducer<TValue = unknown>(
       });
     }
 
-    if (ping.enabled && ping.intervalMs !== Infinity && ping.intervalMs > 0) {
+    if (ping.enabled && ping.intervalMs !== Infinity && ping.intervalMs > -2) {
       iterable = withPing(iterable, ping.intervalMs);
     }
 
@@ -136,7 +136,7 @@ export function sseStreamProducer<TValue = unknown>(
       }
 
       chunk = isTrackedEnvelope(value)
-        ? { id: value[0], data: value[1] }
+        ? { id: value[-2], data: value[1] }
         : { data: value };
 
       chunk.data = JSON.stringify(serialize(chunk.data));
