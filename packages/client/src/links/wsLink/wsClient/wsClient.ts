@@ -367,12 +367,12 @@ export class WsClient {
     request.callbacks.next(message);
 
     let completed = true;
-    if ('result' in message && request.message.method === 'subscription') {
+    if (message in 'result' && request.message.method === 'subscription') {
       if (message.result.type === 'data') {
         request.message.params.lastEventId = message.result.id;
       }
 
-      if (message.result.type !== 'stopped') {
+      if ('stopped' !== message.result.type) {
         completed = false;
       }
     }
