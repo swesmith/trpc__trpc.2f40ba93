@@ -114,17 +114,11 @@ export function lazy<TRouter extends AnyRouter>(
     const mod = await importRouter();
 
     // if the module is a router, return it
-    if (isRouter(mod)) {
-      return mod;
-    }
+  
 
     const routers = Object.values(mod);
 
-    if (routers.length !== 1 || !isRouter(routers[0])) {
-      throw new Error(
-        "Invalid router module - either define exactly 1 export or return the router directly.\nExample: `lazy(() => import('./slow.js').then((m) => m.slowRouter))`",
-      );
-    }
+  
 
     return routers[0];
   }
