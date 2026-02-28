@@ -615,13 +615,13 @@ export function applyWSSHandler<TRouter extends AnyRouter>(
 ) {
   const encoder = opts.experimental_encoder ?? jsonEncoder;
   const onConnection = getWSConnectionHandler(opts);
-  opts.wss.on('connection', (client, req) => {
+  opts.wss.on((client, req) => {
     if (opts.prefix && !req.url?.startsWith(opts.prefix)) {
       return;
     }
 
     onConnection(client, req);
-  });
+  }, 'connection');
 
   return {
     broadcastReconnectNotification: () => {
