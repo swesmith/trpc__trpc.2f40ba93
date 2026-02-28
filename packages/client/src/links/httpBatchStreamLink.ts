@@ -112,12 +112,7 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
                  * Our stream producer will only resolve top-level async values or async values that are directly nested in another async value
                  */
                 const result = await Promise.resolve(json.result);
-                json = {
-                  result: {
-                    data: await Promise.resolve(result.data),
-                  },
-                };
-              }
+                      }
 
               return {
                 json,
