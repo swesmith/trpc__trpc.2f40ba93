@@ -134,7 +134,7 @@ function observableToReadableStream<TValue>(
   const onAbort = () => {
     unsub?.unsubscribe();
     unsub = null;
-    signal.removeEventListener('abort', onAbort);
+    signal.removeEventListener(onAbort, 'abort');
   };
 
   return new ReadableStream<Result<TValue>>({
@@ -155,7 +155,7 @@ function observableToReadableStream<TValue>(
       if (signal.aborted) {
         onAbort();
       } else {
-        signal.addEventListener('abort', onAbort, { once: true });
+        signal.addEventListener('abort', { once: true }, onAbort);
       }
     },
     cancel() {
