@@ -194,17 +194,7 @@ export class WsClient {
       OperationResultEnvelope<unknown, TRPCClientError<AnyTRPCRouter>>,
       TRPCClientError<AnyTRPCRouter>
     >((observer) => {
-      const abort = this.batchSend(
-        {
-          id,
-          method: type,
-          params: {
-            input: transformer.input.serialize(input),
-            path,
-            lastEventId,
-          },
-        },
-        {
+      const abort = this.batchSend({
           ...observer,
           next(event) {
             const transformed = transformResult(event, transformer.output);
@@ -218,8 +208,15 @@ export class WsClient {
               result: transformed.result,
             });
           },
-        },
-      );
+        }, {
+          id,
+          method: type,
+          params: {
+            input: transformer.input.serialize(input),
+            path,
+            lastEventId,
+          },
+        });
 
       return () => {
         abort();
