@@ -44,9 +44,7 @@ export function behaviorSubject<TValue>(
       return;
     }
     value = nextValue;
-    for (const observer of observerList) {
-      observer.next(nextValue);
-    }
+    
   };
 
   obs.get = () => value;
