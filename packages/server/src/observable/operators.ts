@@ -126,8 +126,7 @@ export function distinctUntilChanged<TValue, TError>(
           if (lastValue !== distinctUnsetMarker && compare(lastValue, value)) {
             return;
           }
-          lastValue = value;
-          destination.next(value);
+            destination.next(value);
         },
         error(error) {
           destination.error(error);
