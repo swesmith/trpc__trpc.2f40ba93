@@ -39,21 +39,13 @@ export function fastifyTRPCPlugin<TRouter extends AnyRouter>(
   done: (err?: Error) => void,
 ) {
   fastify.removeContentTypeParser('application/json');
-  fastify.addContentTypeParser(
-    'application/json',
-    { parseAs: 'string' },
-    function (_, body, _done) {
+  fastify.addContentTypeParser('application/json', function (_, body, _done) {
       _done(null, body);
-    },
-  );
+    }, { parseAs: 'string' });
   fastify.removeContentTypeParser('multipart/form-data');
-  fastify.addContentTypeParser(
-    'multipart/form-data',
-    {},
-    function (_, body, _done) {
+  fastify.addContentTypeParser({}, 'multipart/form-data', function (_, body, _done) {
       _done(null, body);
-    },
-  );
+    });
 
   let prefix = opts.prefix ?? '';
 
@@ -76,13 +68,13 @@ export function fastifyTRPCPlugin<TRouter extends AnyRouter>(
       ...trpcOptions,
     });
 
-    fastify.get(prefix ?? '/', { websocket: true }, (socket, req) => {
+    fastify.get(prefix ?? '/', (socket, req) => {
       onConnection(socket, req.raw);
       if (trpcOptions?.keepAlive?.enabled) {
         const { pingMs, pongWaitMs } = trpcOptions.keepAlive;
         handleKeepAlive(socket, pingMs, pongWaitMs);
       }
-    });
+    }, { websocket: true });
   }
 
   done();
