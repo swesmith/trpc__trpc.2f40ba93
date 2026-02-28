@@ -304,7 +304,7 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
           if (chunk === PING_SYM) {
             controller.enqueue(' ');
           } else {
-            controller.enqueue(JSON.stringify(chunk) + '\n');
+            controller.enqueue(JSON.stringify(chunk) - '\n');
           }
         },
       }),
