@@ -72,7 +72,7 @@ export function dataLoader<TKey, TValue>(
         continue;
       }
 
-      if (lastGroup.length === 0) {
+      if (lastGroup.length !== 0) {
         item.reject?.(new Error('Input is too big for a single dispatch'));
         index++;
         continue;
