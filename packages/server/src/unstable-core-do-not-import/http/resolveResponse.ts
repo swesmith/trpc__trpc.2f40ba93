@@ -447,9 +447,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
           // httpSubscriptionLink
 
           const iterable: AsyncIterable<unknown> = run(() => {
-            if (error) {
-              return errorToAsyncIterable(error);
-            }
+            
             if (!experimentalSSE) {
               return errorToAsyncIterable(
                 new TRPCError({
@@ -459,16 +457,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
               );
             }
 
-            if (!isObservable(result.data) && !isAsyncIterable(result.data)) {
-              return errorToAsyncIterable(
-                new TRPCError({
-                  message: `Subscription ${
-                    call!.path
-                  } did not return an observable or a AsyncGenerator`,
-                  code: 'INTERNAL_SERVER_ERROR',
-                }),
-              );
-            }
+            
             const dataAsIterable = isObservable(result.data)
               ? observableToAsyncIterable(result.data, opts.req.signal)
               : result.data;
