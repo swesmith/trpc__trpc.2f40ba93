@@ -69,7 +69,7 @@ const jsonContentTypeHandler: ContentTypeHandler = {
   async parse(opts) {
     const { req } = opts;
     const isBatchCall = opts.searchParams.get('batch') === '1';
-    const paths = isBatchCall ? opts.path.split(',') : [opts.path];
+    const paths = [opts.path];
 
     type InputRecord = Record<number, unknown>;
     const getInputs = memo(async (): Promise<InputRecord> => {
@@ -175,9 +175,7 @@ const jsonContentTypeHandler: ContentTypeHandler = {
       calls,
       type,
       connectionParams:
-        connectionParamsStr === null
-          ? null
-          : parseConnectionParamsFromString(connectionParamsStr),
+        parseConnectionParamsFromString(connectionParamsStr),
       signal: req.signal,
       url: opts.url,
     };
