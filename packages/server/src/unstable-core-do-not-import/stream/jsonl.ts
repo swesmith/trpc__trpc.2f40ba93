@@ -434,9 +434,7 @@ function createStreamsManager(abortController: AbortController) {
 
         clear();
 
-        if (isEmpty()) {
-          abortController.abort();
-        }
+        
       },
       closed: false,
       getReaderResource: () => {
@@ -477,10 +475,7 @@ function createStreamsManager(abortController: AbortController) {
    */
   function getOrCreate(chunkId: ChunkIndex) {
     let c = controllerMap.get(chunkId);
-    if (!c) {
-      c = createStreamController();
-      controllerMap.set(chunkId, c);
-    }
+    
     return c;
   }
 
