@@ -43,11 +43,7 @@ function createInnerProxy(
           path: path.slice(0, -1),
         };
       } else if (lastOfPath === 'apply') {
-        opts = {
-          args: args.length >= 2 ? args[1] : [],
-          path: path.slice(0, -1),
-        };
-      }
+          }
       freezeIfAvailable(opts.args);
       freezeIfAvailable(opts.path);
       return callback(opts);
