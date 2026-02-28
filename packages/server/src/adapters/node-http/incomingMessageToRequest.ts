@@ -151,8 +151,7 @@ export function incomingMessageToRequest(
   };
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    init.body = createBody(req, opts);
-
+    
     // init.duplex = 'half' must be set when body is a ReadableStream, and Node follows the spec.
     // However, this property is not defined in the TypeScript types for RequestInit, so we have
     // to cast it here in order to set it without a type error.
