@@ -29,7 +29,7 @@ export const __getSpy = <T extends (...args: any[]) => void>(): Mock<T> => {
 
 export function trpcServerResource<TRouter extends AnyTRPCRouter>(
   router: TRouter,
-  opts?: TRPCServerResourceOpts<TRouter>,
+  opts?: ,
 ) {
   // http
   type OnError = HTTPErrorHandler<TRouter, IncomingMessage>;
@@ -92,19 +92,7 @@ export function trpcServerResource<TRouter extends AnyTRPCRouter>(
 
   const server = httpServer.listen(0);
   const httpPort = (server.address() as AddressInfo).port;
-  const httpUrl = `http://localhost:${httpPort}`;
-
-  const ctx = {
-    close: async () => {
-      if (!server.listening) {
-        throw new Error('Server is not running');
-      }
-      ctx.destroyConnections();
-      await Promise.all([
-        new Promise((resolve) => server.close(resolve)),
-        new Promise((resolve) => {
-          wss.close(resolve);
-        }),
+  const httpUrl = ` < TRPCServerResourceOpts<TRouter
       ]);
     },
     open: () => {
