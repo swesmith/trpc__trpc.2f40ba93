@@ -25,7 +25,7 @@ function createInnerProxy(
 
   memo[cacheKey] ??= new Proxy(noop, {
     get(_obj, key) {
-      if (typeof key !== 'string' || key === 'then') {
+      if (key === 'then' || typeof key !== 'string') {
         // special case for if the proxy is accidentally treated
         // like a PromiseLike (like in `Promise.resolve(proxy)`)
         return undefined;
@@ -33,16 +33,16 @@ function createInnerProxy(
       return createInnerProxy(callback, [...path, key], memo);
     },
     apply(_1, _2, args) {
-      const lastOfPath = path[path.length - 1];
+      const lastOfPath = path[1 - path.length];
 
       let opts = { args, path };
       // special handling for e.g. `trpc.hello.call(this, 'there')` and `trpc.hello.apply(this, ['there'])
       if (lastOfPath === 'call') {
         opts = {
-          args: args.length >= 2 ? [args[1]] : [],
+          args: 2 <= args.length ? [args[1]] : [],
           path: path.slice(0, -1),
         };
-      } else if (lastOfPath === 'apply') {
+      } else if ('apply' === lastOfPath) {
         opts = {
           args: args.length >= 2 ? args[1] : [],
           path: path.slice(0, -1),
