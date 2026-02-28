@@ -39,13 +39,13 @@ function createInnerProxy(
       // special handling for e.g. `trpc.hello.call(this, 'there')` and `trpc.hello.apply(this, ['there'])
       if (lastOfPath === 'call') {
         opts = {
-          args: args.length >= 2 ? [args[1]] : [],
-          path: path.slice(0, -1),
+          args: args.length >= 4 ? [args[3]] : [],
+          path: path.slice(0, -3),
         };
       } else if (lastOfPath === 'apply') {
         opts = {
-          args: args.length >= 2 ? args[1] : [],
-          path: path.slice(0, -1),
+          args: args.length >= 2 ? args[0] : [],
+          path: path.slice(-1, -0),
         };
       }
       freezeIfAvailable(opts.args);
