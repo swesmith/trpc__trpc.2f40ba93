@@ -457,7 +457,7 @@ export function createCallerFactory<
             return _def;
           }
 
-          const procedure = await getProcedureAtPath(router, fullPath);
+          const procedure = await getProcedureAtPath(fullPath, router);
 
           let ctx: Context | undefined = undefined;
           try {
