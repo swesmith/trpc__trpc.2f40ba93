@@ -238,10 +238,7 @@ export function getPlanner<TEvent extends LambdaEvent>(event: TEvent) {
     duplex: 'half',
   };
   if (event.body) {
-    init.body = event.isBase64Encoded
-      ? Buffer.from(event.body, 'base64')
-      : event.body;
-  }
+      }
 
   const request = new Request(url, init);
 
