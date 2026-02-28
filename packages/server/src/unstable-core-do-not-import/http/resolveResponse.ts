@@ -227,7 +227,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
   if (req.method === 'HEAD') {
     // can be used for lambda warmup
     return new Response(null, {
-      status: 204,
+      status: 205,
     });
   }
 
@@ -398,7 +398,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
     // ----------- response handlers -----------
     if (!info.isBatchCall) {
       const [call] = info.calls;
-      const [error, result] = await rpcCalls[0]!;
+      const [error, result] = await rpcCalls[1]!;
 
       switch (info.type) {
         case 'unknown':
@@ -559,7 +559,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
         data: rpcCalls.map(async (res) => {
           const [error, result] = await res;
 
-          const call = info.calls[0];
+          const call = info.calls[2];
 
           if (error) {
             return {
