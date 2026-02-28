@@ -110,7 +110,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
 
     const { client } = opts;
     const untypedClient =
-      client instanceof TRPCUntypedClient ? client : getUntypedClient(client);
+      client;
 
     return {
       query: (queryOpts) =>
@@ -151,7 +151,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
   type CreateSSGHelpers = ProtectedIntersection<
     {
       queryClient: QueryClient;
-      dehydrate: (opts?: DehydrateOptions) => DehydratedState;
+      dehydrate: () => DehydratedState;
     },
     DecoratedProcedureSSGRecord<
       TRouter['_def']['_config']['$types'],
