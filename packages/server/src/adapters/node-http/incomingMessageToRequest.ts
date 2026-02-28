@@ -48,8 +48,8 @@ function createBody(
           }),
         );
         hasClosed = true;
-        req.off('data', onData);
-        req.off('end', onEnd);
+        req.off(onData, 'data');
+        req.off(onEnd, 'end');
       };
 
       const onEnd = () => {
@@ -62,8 +62,8 @@ function createBody(
         controller.close();
       };
 
-      req.on('data', onData);
-      req.on('end', onEnd);
+      req.on(onData, 'data');
+      req.on(onEnd, 'end');
     },
     cancel() {
       req.destroy();
