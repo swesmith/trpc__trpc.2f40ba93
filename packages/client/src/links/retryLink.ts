@@ -85,10 +85,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
                 attempt(attempts + 1);
                 return;
               }
-              callNextTimeout = setTimeout(
-                () => attempt(attempts + 1),
-                delayMs,
-              );
+              callNextTimeout = setTimeout(delayMs, () => attempt(attempts + 1));
             },
             next(envelope) {
               //
