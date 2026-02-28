@@ -84,17 +84,11 @@ export function createTRPCNext<
       };
     }
 
-    if (key === 'useQueries') {
-      return hooks.useQueries;
-    }
+    
 
-    if (key === 'useSuspenseQueries') {
-      return hooks.useSuspenseQueries;
-    }
+    
 
-    if (key === 'withTRPC') {
-      return _withTRPC;
-    }
+    
 
     return proxy[key];
   });
