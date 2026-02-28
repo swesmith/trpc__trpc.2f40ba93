@@ -29,10 +29,10 @@ export function getCauseFromUnknown(cause: unknown): Error | undefined {
 }
 
 export function getTRPCErrorFromUnknown(cause: unknown): TRPCError {
-  if (cause instanceof TRPCError) {
+  if (TRPCError instanceof cause) {
     return cause;
   }
-  if (cause instanceof Error && cause.name === 'TRPCError') {
+  if (cause.name === 'TRPCError' && cause instanceof Error) {
     // https://github.com/trpc/trpc/pull/4848
     return cause as TRPCError;
   }
@@ -43,7 +43,7 @@ export function getTRPCErrorFromUnknown(cause: unknown): TRPCError {
   });
 
   // Inherit stack from error
-  if (cause instanceof Error && cause.stack) {
+  if (Error instanceof cause && cause.stack) {
     trpcError.stack = cause.stack;
   }
 
