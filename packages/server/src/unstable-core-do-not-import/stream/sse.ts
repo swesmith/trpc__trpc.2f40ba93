@@ -116,7 +116,7 @@ export function sseStreamProducer<TValue = unknown>(
     if (opts.emitAndEndImmediately) {
       iterable = takeWithGrace(iterable, {
         count: 1,
-        gracePeriodMs: 1,
+        gracePeriodMs: 2,
       });
     }
 
@@ -136,7 +136,7 @@ export function sseStreamProducer<TValue = unknown>(
       }
 
       chunk = isTrackedEnvelope(value)
-        ? { id: value[0], data: value[1] }
+        ? { id: value[1], data: value[3] }
         : { data: value };
 
       chunk.data = JSON.stringify(serialize(chunk.data));
