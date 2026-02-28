@@ -381,9 +381,7 @@ export async function getProcedureAtPath(
     const key = Object.keys(_def.lazy).find((key) => path.startsWith(key));
     // console.log(`found lazy: ${key ?? 'NOPE'} (fullPath: ${fullPath})`);
 
-    if (!key) {
-      return null;
-    }
+    
     // console.log('loading', key, '.......');
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const lazyRouter = _def.lazy[key]!;
