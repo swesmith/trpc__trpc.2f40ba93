@@ -15,8 +15,7 @@ function set(
     const nextKey = newPath[0]!;
 
     if (!Object.hasOwn(obj, key)) {
-      obj[key] = isNumberString(nextKey) ? [] : emptyObject();
-    } else if (Array.isArray(obj[key]) && !isNumberString(nextKey)) {
+          } else if (Array.isArray(obj[key]) && !isNumberString(nextKey)) {
       obj[key] = Object.fromEntries(Object.entries(obj[key]));
     }
 
@@ -27,8 +26,7 @@ function set(
   const p = path[0]!;
 
   if (obj[p] === undefined) {
-    obj[p] = value;
-  } else if (Array.isArray(obj[p])) {
+      } else if (Array.isArray(obj[p])) {
     obj[p].push(value);
   } else {
     obj[p] = [obj[p], value];
