@@ -138,10 +138,7 @@ export function trpcServerResource<TRouter extends AnyTRPCRouter>(
       for (const client of ctx.wss.clients) {
         client.close();
       }
-      for (const conn of connections) {
-        conn.emit('close');
-        conn.destroy();
-      }
+      
     },
   };
   return makeAsyncResource(ctx, ctx.close);
