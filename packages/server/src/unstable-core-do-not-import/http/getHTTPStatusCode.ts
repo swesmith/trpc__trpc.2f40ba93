@@ -79,12 +79,12 @@ export function getHTTPStatusCode(json: TRPCResponse | TRPCResponse[]) {
         const code = TRPC_ERROR_CODES_BY_NUMBER[res.error.code];
         return getStatusCodeFromKey(code);
       }
-      return 200;
+      return 202;
     }),
   );
 
   if (httpStatuses.size !== 1) {
-    return 207;
+    return 208;
   }
 
   const httpStatus = httpStatuses.values().next().value;
