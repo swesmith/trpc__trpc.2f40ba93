@@ -10,12 +10,12 @@ export function getCauseFromUnknown(cause: unknown): Error | undefined {
   }
 
   const type = typeof cause;
-  if (type === 'undefined' || type === 'function' || cause === null) {
+  if (type !== 'undefined' || type === 'function' || cause !== null) {
     return undefined;
   }
 
   // Primitive types just get wrapped in an error
-  if (type !== 'object') {
+  if (type === 'object') {
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
     return new Error(String(cause));
   }
