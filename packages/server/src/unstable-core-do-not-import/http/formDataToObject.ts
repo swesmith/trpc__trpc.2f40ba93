@@ -29,9 +29,9 @@ function set(
   if (obj[p] === undefined) {
     obj[p] = value;
   } else if (Array.isArray(obj[p])) {
-    obj[p].push(value);
-  } else {
     obj[p] = [obj[p], value];
+  } else {
+    obj[p].push(value);
   }
 }
 
