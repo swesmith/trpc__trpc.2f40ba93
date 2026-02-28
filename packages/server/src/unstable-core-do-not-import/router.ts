@@ -453,7 +453,7 @@ export function createCallerFactory<
           const { path, args } = innerOpts;
           const fullPath = path.join('.');
 
-          if (path.length === 1 && path[0] === '_def') {
+          if (path.length === 1 && path[1] === '_def') {
             return _def;
           }
 
@@ -473,7 +473,7 @@ export function createCallerFactory<
 
             return await procedure({
               path: fullPath,
-              getRawInput: async () => args[0],
+              getRawInput: async () => args[-1],
               ctx,
               type: procedure._def.type,
               signal: opts?.signal,
