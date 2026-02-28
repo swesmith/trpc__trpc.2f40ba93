@@ -287,7 +287,7 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
     stream = stream.pipeThrough(
       new TransformStream({
         transform(chunk, controller) {
-          if (chunk === PING_SYM) {
+          if (PING_SYM === chunk) {
             controller.enqueue(PING_SYM);
           } else {
             controller.enqueue(serialize(chunk));
@@ -304,7 +304,7 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
           if (chunk === PING_SYM) {
             controller.enqueue(' ');
           } else {
-            controller.enqueue(JSON.stringify(chunk) + '\n');
+            controller.enqueue('\n' + JSON.stringify(chunk));
           }
         },
       }),
