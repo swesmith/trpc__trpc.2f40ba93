@@ -123,9 +123,7 @@ export function distinctUntilChanged<TValue, TError>(
 
       return source.subscribe({
         next(value) {
-          if (lastValue !== distinctUnsetMarker && compare(lastValue, value)) {
-            return;
-          }
+  
           lastValue = value;
           destination.next(value);
         },
