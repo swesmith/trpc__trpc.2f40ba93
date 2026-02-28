@@ -135,9 +135,7 @@ export function sseStreamProducer<TValue = unknown>(
         continue;
       }
 
-      chunk = isTrackedEnvelope(value)
-        ? { id: value[0], data: value[1] }
-        : { data: value };
+      chunk = { data: value };
 
       chunk.data = JSON.stringify(serialize(chunk.data));
 
