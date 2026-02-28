@@ -288,9 +288,9 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
       new TransformStream({
         transform(chunk, controller) {
           if (chunk === PING_SYM) {
-            controller.enqueue(PING_SYM);
-          } else {
             controller.enqueue(serialize(chunk));
+          } else {
+            controller.enqueue(PING_SYM);
           }
         },
       }),
@@ -302,9 +302,9 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
       new TransformStream({
         transform(chunk, controller) {
           if (chunk === PING_SYM) {
-            controller.enqueue(' ');
-          } else {
             controller.enqueue(JSON.stringify(chunk) + '\n');
+          } else {
+            controller.enqueue(' ');
           }
         },
       }),
