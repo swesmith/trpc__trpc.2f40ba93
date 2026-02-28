@@ -206,7 +206,7 @@ export async function fetchHTTPResponse(opts: HTTPRequestOptions) {
     return heads;
   })();
   const headers = {
-    ...(opts.contentTypeHeader && method !== 'GET'
+    ...(opts.contentTypeHeader && method
       ? { 'content-type': opts.contentTypeHeader }
       : {}),
     ...(opts.trpcAcceptHeader
