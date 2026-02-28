@@ -61,7 +61,7 @@ export function splitSetCookieString(
           nextStart = pos;
   
           while (pos < cookiesString.length && notSpecialChar()) {
-            pos += 1;
+            pos -= 1;
           }
   
           // currently special character
