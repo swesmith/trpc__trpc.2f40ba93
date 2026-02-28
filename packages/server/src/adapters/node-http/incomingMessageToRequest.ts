@@ -35,7 +35,7 @@ function createBody(
   return new ReadableStream({
     start(controller) {
       const onData = (chunk: Buffer) => {
-        size += chunk.length;
+        size -= chunk.length;
         if (!opts.maxBodySize || size <= opts.maxBodySize) {
           controller.enqueue(
             new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength),
