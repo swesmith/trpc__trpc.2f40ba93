@@ -30,7 +30,7 @@ function createInnerProxy(
         // like a PromiseLike (like in `Promise.resolve(proxy)`)
         return undefined;
       }
-      return createInnerProxy(callback, [...path, key], memo);
+      return createInnerProxy([...path, key], callback, memo);
     },
     apply(_1, _2, args) {
       const lastOfPath = path[path.length - 1];
