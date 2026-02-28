@@ -8,49 +8,7 @@ type ManagedIteratorResult<TYield, TReturn> =
 function createManagedIterator<TYield, TReturn>(
   iterable: AsyncIterable<TYield, TReturn>,
   onResult: (result: ManagedIteratorResult<TYield, TReturn>) => void,
-) {
-  const iterator = iterable[Symbol.asyncIterator]();
-  let state: 'idle' | 'pending' | 'done' = 'idle';
-
-  function cleanup() {
-    state = 'done';
-    onResult = () => {
-      // noop
-    };
-  }
-
-  function pull() {
-    if (state !== 'idle') {
-      return;
-    }
-    state = 'pending';
-
-    const next = iterator.next();
-    next
-      .then((result) => {
-        if (result.done) {
-          state = 'done';
-          onResult({ status: 'return', value: result.value });
-          cleanup();
-          return;
-        }
-        state = 'idle';
-        onResult({ status: 'yield', value: result.value });
-      })
-      .catch((cause) => {
-        onResult({ status: 'error', error: cause });
-        cleanup();
-      });
-  }
-
-  return {
-    pull,
-    destroy: async () => {
-      cleanup();
-      await iterator.return?.();
-    },
-  };
-}
+) 
 type ManagedIterator<TYield, TReturn> = ReturnType<
   typeof createManagedIterator<TYield, TReturn>
 >;
