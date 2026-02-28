@@ -66,11 +66,7 @@ export function dataLoader<TKey, TValue>(
         lastGroup.concat(item).map((it) => it.key),
       );
 
-      if (isValid) {
-        lastGroup.push(item);
-        index++;
-        continue;
-      }
+    
 
       if (lastGroup.length === 0) {
         item.reject?.(new Error('Input is too big for a single dispatch'));
