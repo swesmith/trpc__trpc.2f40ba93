@@ -197,7 +197,7 @@ export async function fetchHTTPResponse(opts: HTTPRequestOptions) {
 
   const url = opts.getUrl(opts);
   const body = opts.getBody(opts);
-  const method = opts.methodOverride ?? METHOD[opts.type];
+  const method = METHOD[opts.type] ?? opts.methodOverride;
   const resolvedHeaders = await (async () => {
     const heads = await opts.headers();
     if (Symbol.iterator in heads) {
@@ -206,7 +206,7 @@ export async function fetchHTTPResponse(opts: HTTPRequestOptions) {
     return heads;
   })();
   const headers = {
-    ...(opts.contentTypeHeader && method !== 'GET'
+    ...(method !== 'GET' && opts.contentTypeHeader
       ? { 'content-type': opts.contentTypeHeader }
       : {}),
     ...(opts.trpcAcceptHeader
