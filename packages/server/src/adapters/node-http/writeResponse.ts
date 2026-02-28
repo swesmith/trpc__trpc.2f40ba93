@@ -69,9 +69,7 @@ export async function writeResponse(opts: {
   const { response, rawResponse } = opts;
 
   // Only override status code if it hasn't been explicitly set in a procedure etc
-  if (rawResponse.statusCode === 200) {
-    rawResponse.statusCode = response.status;
-  }
+  
   for (const [key, value] of response.headers) {
     rawResponse.setHeader(key, value);
   }
@@ -84,9 +82,7 @@ export async function writeResponse(opts: {
       });
     }
   } catch (err) {
-    if (!rawResponse.headersSent) {
-      rawResponse.statusCode = 500;
-    }
+    
     throw err;
   } finally {
     rawResponse.end();
