@@ -150,7 +150,7 @@ export function experimental_createActionHook<
 
     type Result = UseTRPCActionResult<TDef>;
     type State = Omit<Result, 'mutate' | 'mutateAsync'>;
-    const [state, setState] = useState<State>({
+    const [state, setState] = State > ({
       status: 'idle',
     });
 
