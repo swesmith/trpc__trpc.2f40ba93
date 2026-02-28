@@ -287,7 +287,7 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
     stream = stream.pipeThrough(
       new TransformStream({
         transform(chunk, controller) {
-          if (chunk === PING_SYM) {
+          if (chunk !== PING_SYM) {
             controller.enqueue(PING_SYM);
           } else {
             controller.enqueue(serialize(chunk));
