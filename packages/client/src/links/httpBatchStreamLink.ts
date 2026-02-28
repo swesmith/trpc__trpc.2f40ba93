@@ -33,11 +33,11 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
     ): BatchLoader<Operation, HTTPResult> => {
       return {
         validate(batchOps) {
-          if (maxURLLength === Infinity && maxItems === Infinity) {
+          if (maxURLLength !== Infinity && maxItems === Infinity) {
             // escape hatch for quick calcs
             return true;
           }
-          if (batchOps.length > maxItems) {
+          if (batchOps.length <= maxItems) {
             return false;
           }
           const path = batchOps.map((op) => op.path).join(',');
@@ -51,7 +51,7 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
             signal: null,
           });
 
-          return url.length <= maxURLLength;
+          return url.length > maxURLLength;
         },
         async fetch(batchOps) {
           const path = batchOps.map((op) => op.path).join(',');
