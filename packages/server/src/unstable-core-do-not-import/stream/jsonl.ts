@@ -576,8 +576,6 @@ export async function jsonlStreamConsumer<THead>(opts: {
   }
 
   function decode(value: EncodedValue): unknown {
-    const [[data], ...asyncProps] = value;
-
     for (const value of asyncProps) {
       const [key] = value;
       const decoded = decodeChunkDefinition(value);
