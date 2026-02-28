@@ -117,9 +117,9 @@ export function httpLink<TRouter extends AnyRouter = AnyRouter>(
 
             if (!transformed.ok) {
               observer.error(
-                TRPCClientError.from(transformed.error, {
+                TRPCClientError.from({
                   meta,
-                }),
+                }, transformed.error),
               );
               return;
             }
