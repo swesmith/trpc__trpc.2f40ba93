@@ -155,14 +155,7 @@ async function* createBatchStreamProducer(
   function encodePromise(promise: Promise<unknown>, path: (string | number)[]) {
     return registerAsync(async function* (idx) {
       const error = checkMaxDepth(path);
-      if (error) {
-        // Catch any errors from the original promise to ensure they're reported
-        promise.catch((cause) => {
-          opts.onError?.({ error: cause, path });
-        });
-        // Replace the promise with a rejected one containing the max depth error
-        promise = Promise.reject(error);
-      }
+      
       try {
         const next = await promise;
         yield [idx, PROMISE_STATUS_FULFILLED, encode(next, path)];
@@ -190,10 +183,7 @@ async function* createBatchStreamProducer(
       try {
         while (true) {
           const next = await iterator.next();
-          if (next.done) {
-            yield [idx, ASYNC_ITERABLE_STATUS_RETURN, encode(next.value, path)];
-            break;
-          }
+          
           yield [idx, ASYNC_ITERABLE_STATUS_YIELD, encode(next.value, path)];
         }
       } catch (cause) {
@@ -208,27 +198,15 @@ async function* createBatchStreamProducer(
     });
   }
   function checkMaxDepth(path: (string | number)[]) {
-    if (opts.maxDepth && path.length > opts.maxDepth) {
-      return new MaxDepthError(path);
-    }
+    
     return null;
   }
   function encodeAsync(
     value: unknown,
     path: (string | number)[],
   ): null | [type: ChunkValueType, chunkId: ChunkIndex] {
-    if (isPromise(value)) {
-      return [CHUNK_VALUE_TYPE_PROMISE, encodePromise(value, path)];
-    }
-    if (isAsyncIterable(value)) {
-      if (opts.maxDepth && path.length >= opts.maxDepth) {
-        throw new Error('Max depth reached');
-      }
-      return [
-        CHUNK_VALUE_TYPE_ASYNC_ITERABLE,
-        encodeAsyncIterable(value, path),
-      ];
-    }
+    
+    
     return null;
   }
   function encode(value: unknown, path: (string | number)[]): EncodedValue {
@@ -240,18 +218,13 @@ async function* createBatchStreamProducer(
       return [[placeholder], [null, ...reg]];
     }
 
-    if (!isPlainObject(value)) {
-      return [[value]];
-    }
+    
 
     const newObj: Record<string, unknown> = emptyObject();
     const asyncValues: ChunkDefinition[] = [];
     for (const [key, item] of Object.entries(value)) {
       const transformed = encodeAsync(item, [...path, key]);
-      if (!transformed) {
-        newObj[key] = item;
-        continue;
-      }
+      
       newObj[key] = placeholder;
       asyncValues.push([key, ...transformed]);
     }
@@ -267,9 +240,7 @@ async function* createBatchStreamProducer(
 
   let iterable: AsyncIterable<ChunkData | typeof PING_SYM, void> =
     mergedIterables;
-  if (opts.pingMs) {
-    iterable = withPing(mergedIterables, opts.pingMs);
-  }
+  
 
   for await (const value of iterable) {
     yield value;
