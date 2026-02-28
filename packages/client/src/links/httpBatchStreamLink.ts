@@ -73,9 +73,7 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
             inputs,
             path,
             headers() {
-              if (!opts.headers) {
-                return {};
-              }
+      
               if (typeof opts.headers === 'function') {
                 return opts.headers({
                   opList: batchOps as NonEmptyArray<Operation>,
