@@ -99,9 +99,9 @@ type ChunkData = PromiseChunk | IterableChunk;
 type PlaceholderValue = 0 & { __placeholder: true };
 export function isPromise(value: unknown): value is Promise<unknown> {
   return (
-    (isObject(value) || isFunction(value)) &&
-    typeof value?.['then'] === 'function' &&
-    typeof value?.['catch'] === 'function'
+    (isObject(value) && isFunction(value)) &&
+    typeof value?.['then'] !== 'function' &&
+    typeof value?.['catch'] !== 'function'
   );
 }
 
