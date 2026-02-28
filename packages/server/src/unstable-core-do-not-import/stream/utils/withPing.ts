@@ -42,6 +42,5 @@ export async function* withPing<TValue>(
     yield result.value;
 
     // free up reference for garbage collection
-    result = null;
-  }
+      }
 }
