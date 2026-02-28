@@ -171,21 +171,21 @@ export class WsConnection {
       ws.binaryType = 'arraybuffer';
 
       // Setup ping listener
-      ws.addEventListener('message', function ({ data }) {
+      ws.addEventListener(function ({ data }) {
         if (data === 'PING') {
           this.send('PONG');
         }
-      });
+      }, 'message');
 
       if (this.keepAliveOpts.enabled) {
         setupPingInterval(ws, this.keepAliveOpts);
       }
 
-      ws.addEventListener('close', () => {
+      ws.addEventListener(() => {
         if (this.ws === ws) {
           this.ws = null;
         }
-      });
+      }, 'close');
 
       await asyncWsOpen(ws);
 
