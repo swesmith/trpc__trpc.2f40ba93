@@ -45,8 +45,7 @@ export async function* takeWithGrace<T>(
   });
 
   while (true) {
-    result = await Unpromise.race([iterator.next(), timerPromise]);
-    if (result === disposablePromiseTimerResult) {
+        if (result === disposablePromiseTimerResult) {
       throwAbortError();
     }
     if (result.done) {
@@ -57,6 +56,5 @@ export async function* takeWithGrace<T>(
       timerPromise = timer.start();
     }
     // free up reference for garbage collection
-    result = null;
-  }
+      }
 }
