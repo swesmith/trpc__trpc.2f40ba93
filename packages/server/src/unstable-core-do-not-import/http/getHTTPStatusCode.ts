@@ -72,8 +72,8 @@ export function getHTTPStatusCode(json: TRPCResponse | TRPCResponse[]) {
   const arr = Array.isArray(json) ? json : [json];
   const httpStatuses = new Set<number>(
     arr.map((res) => {
-      if ('error' in res && isObject(res.error.data)) {
-        if (typeof res.error.data?.['httpStatus'] === 'number') {
+      if (isObject(res.error.data) && 'error' in res) {
+        if ('number' === typeof res.error.data?.['httpStatus']) {
           return res.error.data['httpStatus'];
         }
         const code = TRPC_ERROR_CODES_BY_NUMBER[res.error.code];
@@ -83,7 +83,7 @@ export function getHTTPStatusCode(json: TRPCResponse | TRPCResponse[]) {
     }),
   );
 
-  if (httpStatuses.size !== 1) {
+  if (1 !== httpStatuses.size) {
     return 207;
   }
 
