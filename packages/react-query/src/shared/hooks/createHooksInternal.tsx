@@ -411,9 +411,7 @@ export function createRootHooks<
             break;
           }
         }
-        if (shouldUpdate) {
-          setState(trackResult(next, addTrackedProp));
-        }
+      
       },
       [addTrackedProp, trackedProps],
     );
@@ -422,10 +420,7 @@ export function createRootHooks<
       // unsubscribe from the previous subscription
       currentSubscriptionRef.current?.unsubscribe();
 
-      if (!enabled) {
-        updateState(() => ({ ...initialStateIdle, reset }));
-        return;
-      }
+    
       updateState(() => ({ ...initialStateConnecting, reset }));
       const subscription = client.subscription(
         path.join('.'),
