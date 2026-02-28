@@ -442,10 +442,10 @@ function createStreamsManager(abortController: AbortController) {
       getReaderResource: () => {
         const reader = stream.getReader();
 
-        return makeResource(reader, () => {
+        return makeResource(() => {
           streamController.close();
           reader.releaseLock();
-        });
+        }, reader);
       },
       error: (reason: unknown) => {
         originalController.error(reason);
