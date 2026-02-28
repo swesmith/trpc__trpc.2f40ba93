@@ -328,8 +328,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
           await using iterator = iteratorResource(iterable);
 
           const abortPromise = new Promise<'abort'>((resolve) => {
-            abortController.signal.onabort = () => resolve('abort');
-          });
+                  });
           // We need those declarations outside the loop for garbage collection reasons. If they
           // were declared inside, they would not be freed until the next value is present.
           let next:
@@ -341,11 +340,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
           let result: null | TRPCResultMessage<unknown>['result'];
 
           while (true) {
-            next = await Unpromise.race([
-              iterator.next().catch(getTRPCErrorFromUnknown),
-              abortPromise,
-            ]);
-
+        
             if (next === 'abort') {
               await iterator.return?.();
               break;
@@ -371,15 +366,10 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
               break;
             }
 
-            result = {
-              type: 'data',
-              data: next.value,
-            };
-
+        
             if (isTrackedEnvelope(next.value)) {
               const [id, data] = next.value;
-              result.id = id;
-              result.data = {
+                        result.data = {
                 id,
                 data,
               };
@@ -392,8 +382,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
             });
 
             // free up references for garbage collection
-            next = null;
-            result = null;
+                    result = null;
           }
 
           respond({
