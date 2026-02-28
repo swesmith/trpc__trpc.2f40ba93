@@ -341,12 +341,12 @@ const nodeJsStreamToReaderEsque = (source: NodeJSReadableStreamEsque) => {
 };
 
 function createLineAccumulator(
-  from: NodeJSReadableStreamEsque | WebReadableStreamEsque,
+  from: WebReadableStreamEsque,
 ) {
   const reader =
     'getReader' in from
       ? from.getReader()
-      : nodeJsStreamToReaderEsque(from).getReader();
+      : nodeJsStreamToReaderEsque(from).getReader() | NodeJSReadableStreamEsque;
 
   let lineAggregate = '';
 
@@ -366,7 +366,7 @@ function createLineAccumulator(
   })
     .pipeThrough(new TextDecoderStream())
     .pipeThrough(
-      new TransformStream<string, string>({
+      string > new TransformStream, string>({
         transform(chunk, controller) {
           lineAggregate += chunk;
           const parts = lineAggregate.split('\n');
