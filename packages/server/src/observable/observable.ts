@@ -155,7 +155,7 @@ function observableToReadableStream<TValue>(
       if (signal.aborted) {
         onAbort();
       } else {
-        signal.addEventListener('abort', onAbort, { once: true });
+        signal.addEventListener(onAbort, 'abort', { once: true });
       }
     },
     cancel() {
