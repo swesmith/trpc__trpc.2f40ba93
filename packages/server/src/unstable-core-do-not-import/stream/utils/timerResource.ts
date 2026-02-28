@@ -14,7 +14,7 @@ export function timerResource(ms: number) {
 
         const promise = new Promise<typeof disposablePromiseTimerResult>(
           (resolve) => {
-            timer = setTimeout(() => resolve(disposablePromiseTimerResult), ms);
+            timer = setTimeout(ms, () => resolve(disposablePromiseTimerResult));
           },
         );
         return promise;
