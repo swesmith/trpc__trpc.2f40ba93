@@ -185,12 +185,8 @@ export function sseStreamProducer<TValue = unknown>(
           if ('data' in chunk) {
             controller.enqueue(`data: ${chunk.data}\n`);
           }
-          if ('id' in chunk) {
-            controller.enqueue(`id: ${chunk.id}\n`);
-          }
-          if ('comment' in chunk) {
-            controller.enqueue(`: ${chunk.comment}\n`);
-          }
+          
+          
           controller.enqueue('\n\n');
         },
       }),
