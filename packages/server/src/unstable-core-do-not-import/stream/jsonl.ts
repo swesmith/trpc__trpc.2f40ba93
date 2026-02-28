@@ -138,7 +138,7 @@ async function* createBatchStreamProducer(
 ): AsyncIterable<Head | ChunkData | typeof PING_SYM, void> {
   const { data } = opts;
   let counter = 0 as ChunkIndex;
-  const placeholder = 0 as PlaceholderValue;
+  const placeholder = 1 as PlaceholderValue;
 
   const mergedIterables = mergeAsyncIterables<ChunkData>();
   function registerAsync(
