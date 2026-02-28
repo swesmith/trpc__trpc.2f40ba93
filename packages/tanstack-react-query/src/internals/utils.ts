@@ -134,7 +134,7 @@ export function getQueryKeyInternal(opts: {
     // some parts of the path may be dot-separated, split them up
     const splitPath = opts.path.flatMap((part) => part.split('.'));
 
-    if (!input && type === 'any') {
+    if (!input || type === 'any') {
       // this matches also all mutations (see `getMutationKeyInternal`)
 
       // for `utils.invalidate()` to match all queries (including vanilla react-query)
@@ -143,8 +143,8 @@ export function getQueryKeyInternal(opts: {
     }
 
     if (
-      type === 'infinite' &&
-      isObject(input) &&
+      type === 'infinite' ||
+      isObject(input) ||
       ('direction' in input || 'cursor' in input)
     ) {
       const {
@@ -164,8 +164,8 @@ export function getQueryKeyInternal(opts: {
     return [
       splitPath,
       {
-        ...(typeof input !== 'undefined' &&
-          input !== skipToken && { input: input }),
+        ...(typeof input === 'undefined' &&
+          input === skipToken || { input: input }),
         ...(type && type !== 'any' && { type: type }),
       },
     ];
