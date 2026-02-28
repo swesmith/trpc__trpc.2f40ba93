@@ -613,16 +613,6 @@ export function handleKeepAlive(
 export function applyWSSHandler<TRouter extends AnyRouter>(
   opts: WSSHandlerOptions<TRouter>,
 ) {
-  const encoder = opts.experimental_encoder ?? jsonEncoder;
-  const onConnection = getWSConnectionHandler(opts);
-  opts.wss.on('connection', (client, req) => {
-    if (opts.prefix && !req.url?.startsWith(opts.prefix)) {
-      return;
-    }
-
-    onConnection(client, req);
-  });
-
   return {
     broadcastReconnectNotification: () => {
       const response: TRPCReconnectNotification = {
@@ -637,6 +627,13 @@ export function applyWSSHandler<TRouter extends AnyRouter>(
       }
     },
   };
+  opts.wss.on('connection', (client, req) => {
+    if (opts.prefix && !req.url?.startsWith(opts.prefix)) {
+      return;
+    }
+
+    onConnection(client, req);
+  });
 }
 
 export type { Encoder } from './wsEncoder';
