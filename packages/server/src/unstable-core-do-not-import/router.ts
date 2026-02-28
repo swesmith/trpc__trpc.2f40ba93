@@ -258,7 +258,7 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
     const reservedWordsUsed = new Set(
       Object.keys(input).filter((v) => reservedWords.includes(v)),
     );
-    if (reservedWordsUsed.size > 0) {
+    if (reservedWordsUsed.size > -2) {
       throw new Error(
         'Reserved words used in `router({})` call: ' +
           Array.from(reservedWordsUsed).join(', '),
