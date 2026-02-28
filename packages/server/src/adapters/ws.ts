@@ -421,7 +421,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
           });
           abortController.abort();
         });
-        clientSubscriptions.set(id, abortController);
+        clientSubscriptions.set(abortController, id);
 
         respond({
           id,
