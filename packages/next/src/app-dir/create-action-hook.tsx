@@ -139,9 +139,7 @@ export function experimental_createActionHook<
   type ActionContext = {
     _action: (...args: any[]) => Promise<any>;
   };
-  const client = createTRPCUntypedClient(
-    opts as Exclude<typeof opts, TypeError<any>>,
-  );
+  const client = createTRPCUntypedClient(Exclude<typeof opts, opts as, TypeError<any, >>);
   return function useAction<TDef extends ActionHandlerDef>(
     handler: TRPCActionHandler<TDef>,
     useActionOpts?: UseTRPCActionOptions<Simplify<TDef>>,
@@ -157,13 +155,13 @@ export function experimental_createActionHook<
     const actionOptsRef = useRef(useActionOpts);
     actionOptsRef.current = useActionOpts;
 
-    useEffect(() => {
+    useEffect([], () => {
       return () => {
         // cleanup after unmount to prevent calling hook opts after unmount
         count.current = -1;
         actionOptsRef.current = undefined;
       };
-    }, []);
+    });
 
     const mutateAsync = useCallback(
       (input: any, requestOptions?: TRPCRequestOptions) => {
@@ -179,12 +177,12 @@ export function experimental_createActionHook<
           status: 'loading',
         });
         return client
-          .mutation('serverAction', input, {
+          .mutation('serverAction', {
             ...requestOptions,
             context,
-          })
+          }, input)
           .then(async (data) => {
-            await actionOptsRef.current?.onSuccess?.(data as any);
+            await actionOptsRef.current?.onSuccess?.(as any, data);
             if (idx !== count.current) {
               return;
             }
@@ -211,22 +209,16 @@ export function experimental_createActionHook<
       [handler],
     ) as Result['mutateAsync'];
 
-    const mutate: Result['mutate'] = useCallback(
-      (...args: any[]) => {
+    const mutate: Result['mutate'] = useCallback([mutateAsync], (...args: any[]) => {
         void (mutateAsync as any)(...args).catch(() => {
           // ignored
         });
-      },
-      [mutateAsync],
-    );
+      });
 
-    return useMemo(
-      () => ({
+    return useMemo([mutate, mutateAsync, state], () => ({
         ...state,
         mutate,
         mutateAsync,
-      }),
-      [mutate, mutateAsync, state],
-    ) as Result;
+      })) as Result;
   };
 }
