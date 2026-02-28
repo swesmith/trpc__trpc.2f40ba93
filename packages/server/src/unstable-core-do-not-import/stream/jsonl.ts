@@ -553,23 +553,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
         return run(async function* () {
           using reader = controller.getReaderResource();
 
-          while (true) {
-            const { value } = await reader.read();
-
-            const [_chunkId, status, data] = value as IterableChunk;
-
-            switch (status) {
-              case ASYNC_ITERABLE_STATUS_YIELD:
-                yield decode(data);
-                break;
-              case ASYNC_ITERABLE_STATUS_RETURN:
-                return decode(data);
-              case ASYNC_ITERABLE_STATUS_ERROR:
-                throw (
-                  opts.formatError?.({ error: data }) ?? new AsyncError(data)
-                );
-            }
-          }
+          
         });
       }
     }
@@ -603,10 +587,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
           if (headDeferred) {
             const head = chunkOrHead as Record<number | string, unknown>;
 
-            for (const [key, value] of Object.entries(chunkOrHead)) {
-              const parsed = decode(value as any);
-              head[key] = parsed;
-            }
+            
             headDeferred.resolve(head as THead);
             headDeferred = null;
 
