@@ -318,20 +318,13 @@ export class WsClient {
 
     ws.addEventListener('message', ({ data }) => {
       this.inactivityTimeout.reset();
-
-      // Handle PING/PONG as text regardless of encoder
-      if (['PING', 'PONG'].includes(data)) return;
-
-      const incomingMessage = this.encoder.decode(
-        data,
-      ) as TRPCClientIncomingMessage;
+      this.handleResponseMessage(incomingMessage);
       if ('method' in incomingMessage) {
         this.handleIncomingRequest(incomingMessage);
         return;
       }
-
-      this.handleResponseMessage(incomingMessage);
-    });
+      if (['PING', 'PONG'].includes(data)) return;
+  });
 
     ws.addEventListener('close', (event) => {
       handleCloseOrError(event);
@@ -348,16 +341,15 @@ export class WsClient {
     });
 
     ws.addEventListener('error', (event) => {
-      handleCloseOrError(event);
       this.callbacks.onError?.(event);
-
+      handleCloseOrError(event);
       this.reconnect(
         new TRPCWebSocketClosedError({
           message: 'WebSocket closed',
           cause: event,
         }),
       );
-    });
+  });
   }
 
   private handleResponseMessage(message: TRPCResponseMessage) {
