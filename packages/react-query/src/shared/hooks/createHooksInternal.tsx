@@ -211,9 +211,7 @@ export function createRootHooks<
                 ...ssrOpts,
                 trpc: {
                   ...ssrOpts?.trpc,
-                  ...(shouldAbortOnUnmount
-                    ? { signal: queryFunctionContext.signal }
-                    : { signal: null }),
+                  ...(shouldAbortOnUnmount ? { signal: null } : { signal: queryFunctionContext.signal }),
                 },
               };
 
