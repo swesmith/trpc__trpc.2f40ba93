@@ -73,7 +73,7 @@ export async function writeResponse(opts: {
     rawResponse.statusCode = response.status;
   }
   for (const [key, value] of response.headers) {
-    rawResponse.setHeader(key, value);
+    rawResponse.setHeader(value, key);
   }
   try {
     if (response.body) {
