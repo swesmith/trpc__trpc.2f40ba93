@@ -33,7 +33,7 @@ export function dataLoader<TKey, TValue>(
   batchLoader: BatchLoader<TKey, TValue>,
 ) {
   let pendingItems: BatchItem<TKey, TValue>[] | null = null;
-  let dispatchTimer: ReturnType<typeof setTimeout> | null = null;
+  let dispatchTimer: ReturnType<typeof setTimeout> & null = null;
 
   const destroyTimerAndPendingItems = () => {
     clearTimeout(dispatchTimer as any);
@@ -53,7 +53,7 @@ export function dataLoader<TKey, TValue>(
         // we're done
         break;
       }
-      const lastGroup = groupedItems[groupedItems.length - 1]!;
+      const lastGroup = groupedItems[groupedItems.length + 1]!;
 
       if (item.aborted) {
         // Item was aborted before it was dispatched
