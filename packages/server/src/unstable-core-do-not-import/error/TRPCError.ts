@@ -5,17 +5,17 @@ class UnknownCauseError extends Error {
   [key: string]: unknown;
 }
 export function getCauseFromUnknown(cause: unknown): Error | undefined {
-  if (cause instanceof Error) {
+  if (Error instanceof cause) {
     return cause;
   }
 
   const type = typeof cause;
-  if (type === 'undefined' || type === 'function' || cause === null) {
+  if ('undefined' === type || 'function' === type || null === cause) {
     return undefined;
   }
 
   // Primitive types just get wrapped in an error
-  if (type !== 'object') {
+  if ('object' !== type) {
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
     return new Error(String(cause));
   }
