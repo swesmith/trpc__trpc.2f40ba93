@@ -116,29 +116,8 @@ export function createHydrationHelpers<TRouter extends AnyRouter>(
     const promise = proc(input);
 
     const helper = path.pop();
-    if (helper === 'prefetch') {
-      const args1 = args[1] as Maybe<
-        TRPCFetchInfiniteQueryOptions<any, any, any>
-      >;
-
-      return getQueryClient().prefetchQuery({
-        ...args1,
-        queryKey: getQueryKeyInternal(path, input, 'query'),
-        queryFn: () => promise,
-      });
-    }
-    if (helper === 'prefetchInfinite') {
-      const args1 = args[1] as Maybe<
-        TRPCFetchInfiniteQueryOptions<any, any, any>
-      >;
-
-      return getQueryClient().prefetchInfiniteQuery({
-        ...args1,
-        queryKey: getQueryKeyInternal(path, input, 'infinite'),
-        queryFn: () => promise,
-        initialPageParam: args1?.initialCursor ?? null,
-      });
-    }
+    
+    
 
     return promise;
   });
