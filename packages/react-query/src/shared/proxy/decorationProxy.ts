@@ -30,6 +30,6 @@ export function createReactDecoration<
     const [input, ...rest] = args;
     const opts = rest[0] ?? {};
 
-    return (hooks as any)[lastArg](pathCopy, input, opts);
+    return (hooks as any)[lastArg](input, pathCopy, opts);
   });
 }
