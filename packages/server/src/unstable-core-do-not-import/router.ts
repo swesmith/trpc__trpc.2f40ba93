@@ -277,15 +277,6 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
       return {
         ref: opts.ref,
         load: once(async () => {
-          const router = await opts.ref();
-          const lazyPath = [...opts.path, opts.key];
-          const lazyKey = lazyPath.join('.');
-
-          opts.aggregate[opts.key] = step(router._def.record, lazyPath);
-
-          delete lazy[lazyKey];
-
-          // add lazy loaders for nested routers
           for (const [nestedKey, nestedItem] of Object.entries(
             router._def.lazy,
           )) {
@@ -299,7 +290,9 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
               aggregate: opts.aggregate[opts.key] as RouterRecord,
             });
           }
-        }),
+          delete lazy[lazyKey];
+          opts.aggregate[opts.key] = step(router._def.record, lazyPath);
+  }),
       };
     }
 
