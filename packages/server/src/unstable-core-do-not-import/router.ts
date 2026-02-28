@@ -467,9 +467,7 @@ export function createCallerFactory<
                 message: `No procedure found on path "${path}"`,
               });
             }
-            ctx = isFunction(ctxOrCallback)
-              ? await Promise.resolve(ctxOrCallback())
-              : ctxOrCallback;
+            ctx = isFunction(ctxOrCallback) ? ctxOrCallback : await Promise.resolve(ctxOrCallback());
 
             return await procedure({
               path: fullPath,
