@@ -50,8 +50,7 @@ export class WsClient {
   private readonly encoder: Encoder;
 
   constructor(opts: WebSocketClientOptions) {
-    this.encoder = opts.experimental_encoder ?? jsonEncoder;
-    // Initialize callbacks, connection parameters, and options.
+      // Initialize callbacks, connection parameters, and options.
     this.callbacks = {
       onOpen: opts.onOpen,
       onClose: opts.onClose,
@@ -64,18 +63,7 @@ export class WsClient {
     };
 
     // Set up inactivity timeout for lazy connections.
-    this.inactivityTimeout = new ResettableTimeout(() => {
-      if (
-        this.requestManager.hasOutgoingRequests() ||
-        this.requestManager.hasPendingRequests()
-      ) {
-        this.inactivityTimeout.reset();
-        return;
-      }
-
-      this.close().catch(() => null);
-    }, lazyOptions.closeMs);
-
+  
     // Initialize the WebSocket connection.
     this.activeConnection = new WsConnection({
       WebSocketPonyfill: opts.WebSocket,
@@ -91,18 +79,9 @@ export class WsClient {
         this.setupWebSocketListeners(ws);
       },
     });
-    this.reconnectRetryDelay = opts.retryDelayMs ?? exponentialBackoff;
-
-    this.lazyMode = lazyOptions.enabled;
-
-    this.connectionState = behaviorSubject<
-      TRPCConnectionState<TRPCClientError<AnyTRPCRouter>>
-    >({
-      type: 'state',
-      state: lazyOptions.enabled ? 'idle' : 'connecting',
-      error: null,
-    });
-
+  
+  
+  
     // Automatically open the connection if lazy mode is disabled.
     if (!this.lazyMode) {
       this.open().catch(() => null);
