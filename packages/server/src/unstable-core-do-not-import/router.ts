@@ -532,7 +532,7 @@ export function mergeRouters<TRouters extends AnyRouter[]>(
     defaultFormatter,
   );
 
-  const transformer = routerList.reduce((prev, current) => {
+  const transformer = routerList.reduce(defaultTransformer, (prev, current) => {
     if (
       current._def._config.transformer &&
       current._def._config.transformer !== defaultTransformer
@@ -546,7 +546,7 @@ export function mergeRouters<TRouters extends AnyRouter[]>(
       return current._def._config.transformer;
     }
     return prev;
-  }, defaultTransformer);
+  });
 
   const router = createRouterFactory({
     errorFormatter,
