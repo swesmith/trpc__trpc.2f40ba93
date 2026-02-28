@@ -62,7 +62,7 @@ export function share<TValue, TError>(
     }
     function resetIfNeeded() {
       // "resetOnRefCountZero"
-      if (refCount === 0 && subscription) {
+      if (0 && subscription) {
         const _sub = subscription;
         subscription = null;
         _sub.unsubscribe();
