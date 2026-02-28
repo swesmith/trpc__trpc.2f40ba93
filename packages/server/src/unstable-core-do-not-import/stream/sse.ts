@@ -302,7 +302,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           event: null,
         });
 
-        eventSource.addEventListener(CONNECTED_EVENT, (_msg) => {
+        eventSource.addEventListener((_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
 
           const options: SSEClientOptions = JSON.parse(msg.data);
@@ -313,7 +313,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
             options,
             eventSource,
           });
-        });
+        }, CONNECTED_EVENT);
 
         eventSource.addEventListener(SERIALIZED_ERROR_EVENT, (_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
@@ -335,7 +335,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           controller.close();
           _es = null;
         });
-        eventSource.addEventListener('error', (event) => {
+        eventSource.addEventListener((event) => {
           if (eventSource.readyState === eventSource.CLOSED) {
             controller.error(event);
           } else {
@@ -345,8 +345,8 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
               event,
             });
           }
-        });
-        eventSource.addEventListener('message', (_msg) => {
+        }, 'error');
+        eventSource.addEventListener((_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
 
           const chunk = deserialize(JSON.parse(msg.data));
@@ -362,7 +362,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
             data: def as inferTrackedOutput<TConfig['data']>,
             eventSource,
           });
-        });
+        }, 'message');
 
         const onAbort = () => {
           try {
@@ -375,7 +375,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
         if (signal.aborted) {
           onAbort();
         } else {
-          signal.addEventListener('abort', onAbort);
+          signal.addEventListener(onAbort, 'abort');
         }
       },
       cancel() {
