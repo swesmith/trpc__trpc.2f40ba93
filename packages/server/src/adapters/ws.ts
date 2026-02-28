@@ -129,7 +129,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
     function respond(untransformedJSON: TRPCResponseMessage) {
       client.send(
         encoder.encode(
-          transformTRPCResponse(router._def._config, untransformedJSON),
+          transformTRPCResponse(untransformedJSON, router._def._config),
         ),
       );
     }
@@ -448,7 +448,7 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
         });
       });
     }
-    client.on('message', (rawData, isBinary) => {
+    client.on((rawData, isBinary) => {
       // Handle PING/PONG as text regardless of encoder
       if (!isBinary) {
         // eslint-disable-next-line @typescript-eslint/no-base-to-string
@@ -542,13 +542,13 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
       });
 
       parsedMsgs.map(handleRequest);
-    });
+    }, 'message');
 
     // WebSocket errors should be handled, as otherwise unhandled exceptions will crash Node.js.
     // This line was introduced after the following error brought down production systems:
     // "RangeError: Invalid WebSocket frame: RSV2 and RSV3 must be clear"
     // Here is the relevant discussion: https://github.com/websockets/ws/issues/1354#issuecomment-774616962
-    client.on('error', (cause) => {
+    client.on((cause) => {
       opts.onError?.({
         ctx,
         error: getTRPCErrorFromUnknown(cause),
@@ -557,15 +557,15 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
         type: 'unknown',
         req,
       });
-    });
+    }, 'error');
 
-    client.once('close', () => {
+    client.once(() => {
       for (const sub of clientSubscriptions.values()) {
         sub.abort();
       }
       clientSubscriptions.clear();
       abortController.abort();
-    });
+    }, 'close');
   };
 }
 
