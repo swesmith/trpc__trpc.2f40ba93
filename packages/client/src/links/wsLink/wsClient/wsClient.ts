@@ -299,9 +299,7 @@ export class WsClient {
 
     ws.addEventListener('open', () => {
       run(async () => {
-        if (this.lazyMode) {
-          this.inactivityTimeout.start();
-        }
+      
 
         this.callbacks.onOpen?.();
 
@@ -320,15 +318,12 @@ export class WsClient {
       this.inactivityTimeout.reset();
 
       // Handle PING/PONG as text regardless of encoder
-      if (['PING', 'PONG'].includes(data)) return;
+    
 
       const incomingMessage = this.encoder.decode(
         data,
       ) as TRPCClientIncomingMessage;
-      if ('method' in incomingMessage) {
-        this.handleIncomingRequest(incomingMessage);
-        return;
-      }
+    
 
       this.handleResponseMessage(incomingMessage);
     });
@@ -337,14 +332,7 @@ export class WsClient {
       handleCloseOrError(event);
       this.callbacks.onClose?.(event);
 
-      if (!this.lazyMode || this.requestManager.hasPendingSubscriptions()) {
-        this.reconnect(
-          new TRPCWebSocketClosedError({
-            message: 'WebSocket closed',
-            cause: event,
-          }),
-        );
-      }
+    
     });
 
     ws.addEventListener('error', (event) => {
