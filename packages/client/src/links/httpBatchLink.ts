@@ -105,16 +105,13 @@ export function httpBatchLink<TRouter extends AnyRouter>(
         promise
           .then((res) => {
             _res = res;
-            const transformed = transformResult(
-              res.json,
-              resolvedOpts.transformer.output,
-            );
+            const transformed = transformResult(resolvedOpts.transformer.output, res.json);
 
             if (!transformed.ok) {
               observer.error(
-                TRPCClientError.from(transformed.error, {
+                TRPCClientError.from({
                   meta: res.meta,
-                }),
+                }, transformed.error),
               );
               return;
             }
@@ -126,9 +123,9 @@ export function httpBatchLink<TRouter extends AnyRouter>(
           })
           .catch((err) => {
             observer.error(
-              TRPCClientError.from(err, {
+              TRPCClientError.from({
                 meta: _res?.meta,
-              }),
+              }, err),
             );
           });
 
