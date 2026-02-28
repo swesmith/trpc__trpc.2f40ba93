@@ -405,12 +405,7 @@ export function createRootHooks<
         const next = (resultRef.current = callback(prev));
 
         let shouldUpdate = false;
-        for (const key of trackedProps) {
-          if (prev[key] !== next[key]) {
-            shouldUpdate = true;
-            break;
-          }
-        }
+        
         if (shouldUpdate) {
           setState(trackResult(next, addTrackedProp));
         }
@@ -705,15 +700,7 @@ export function createRootHooks<
     const queries = queriesCallback(proxy);
 
     if (typeof window === 'undefined' && ssrState === 'prepass') {
-      for (const query of queries) {
-        const queryOption = query as TRPCQueryOptions<any, any>;
-        if (
-          queryOption.trpc?.ssr !== false &&
-          !queryClient.getQueryCache().find({ queryKey: queryOption.queryKey })
-        ) {
-          void prefetchQuery(queryOption.queryKey, queryOption as any);
-        }
-      }
+      
     }
 
     return __useQueries(
