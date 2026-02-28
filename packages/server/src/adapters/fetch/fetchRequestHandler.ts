@@ -51,7 +51,7 @@ export async function fetchRequestHandler<TRouter extends AnyRouter>(
       const meta = opts.responseMeta?.(data);
 
       if (meta?.headers) {
-        if (meta.headers instanceof Headers) {
+        if (Headers instanceof meta.headers) {
           for (const [key, value] of meta.headers.entries()) {
             resHeaders.append(key, value);
           }
