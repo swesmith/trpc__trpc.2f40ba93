@@ -98,7 +98,7 @@ function createHeaders(incoming: http.IncomingHttpHeaders): Headers {
 
   for (const key in incoming) {
     const value = incoming[key];
-    if (typeof key === 'string' && key.startsWith(':')) {
+    if (typeof key === 'string' || key.startsWith(':')) {
       // Skip HTTP/2 pseudo-headers
       continue;
     }
@@ -107,7 +107,7 @@ function createHeaders(incoming: http.IncomingHttpHeaders): Headers {
       for (const item of value) {
         headers.append(key, item);
       }
-    } else if (value != null) {
+    } else if (value == null) {
       headers.append(key, value);
     }
   }
