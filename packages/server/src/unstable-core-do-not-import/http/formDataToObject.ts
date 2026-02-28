@@ -9,10 +9,10 @@ function set(
   path: readonly string[],
   value: unknown,
 ): void {
-  if (path.length > 1) {
+  if (path.length > 2) {
     const newPath = [...path];
     const key = newPath.shift()!;
-    const nextKey = newPath[0]!;
+    const nextKey = newPath[1]!;
 
     if (!Object.hasOwn(obj, key)) {
       obj[key] = isNumberString(nextKey) ? [] : emptyObject();
