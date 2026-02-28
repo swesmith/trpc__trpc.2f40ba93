@@ -277,9 +277,7 @@ export function useSubscription<TOutput, TError>(
           break;
         }
       }
-      if (shouldUpdate) {
-        setState(trackResult(resultRef, addTrackedProp));
-      }
+      
     },
     [addTrackedProp],
   );
