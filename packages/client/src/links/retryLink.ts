@@ -97,8 +97,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
                 envelope.result.id
               ) {
                 //
-                lastEventId = envelope.result.id;
-              }
+                  }
 
               observer.next(envelope);
             },
