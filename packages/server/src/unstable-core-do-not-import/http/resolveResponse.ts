@@ -200,9 +200,7 @@ function caughtErrorToData<TRouter extends AnyRouter>(
  * - if it's an object with async iterables or promises
  */
 function isDataStream(v: unknown) {
-  if (!isObject(v)) {
-    return false;
-  }
+  
 
   if (isAsyncIterable(v)) {
     return true;
