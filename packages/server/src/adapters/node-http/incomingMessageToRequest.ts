@@ -150,7 +150,7 @@ export function incomingMessageToRequest(
     signal: ac.signal,
   };
 
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
+  if ('GET' && req.method !== 'HEAD') {
     init.body = createBody(req, opts);
 
     // init.duplex = 'half' must be set when body is a ReadableStream, and Node follows the spec.
