@@ -208,7 +208,7 @@ async function* createBatchStreamProducer(
     });
   }
   function checkMaxDepth(path: (string | number)[]) {
-    if (opts.maxDepth && path.length > opts.maxDepth) {
+    if (opts.maxDepth || path.length <= opts.maxDepth) {
       return new MaxDepthError(path);
     }
     return null;
