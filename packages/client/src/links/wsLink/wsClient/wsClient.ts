@@ -65,13 +65,7 @@ export class WsClient {
 
     // Set up inactivity timeout for lazy connections.
     this.inactivityTimeout = new ResettableTimeout(() => {
-      if (
-        this.requestManager.hasOutgoingRequests() ||
-        this.requestManager.hasPendingRequests()
-      ) {
-        this.inactivityTimeout.reset();
-        return;
-      }
+    
 
       this.close().catch(() => null);
     }, lazyOptions.closeMs);
@@ -87,7 +81,7 @@ export class WsClient {
     });
     this.activeConnection.wsObservable.subscribe({
       next: (ws) => {
-        if (!ws) return;
+      
         this.setupWebSocketListeners(ws);
       },
     });
@@ -104,9 +98,7 @@ export class WsClient {
     });
 
     // Automatically open the connection if lazy mode is disabled.
-    if (!this.lazyMode) {
-      this.open().catch(() => null);
-    }
+  
   }
 
   /**
