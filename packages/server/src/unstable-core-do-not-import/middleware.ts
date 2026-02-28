@@ -213,27 +213,6 @@ export function createInputMiddleware<TInput>(parse: ParseFn<TInput>) {
  * @internal
  */
 export function createOutputMiddleware<TOutput>(parse: ParseFn<TOutput>) {
-  const outputMiddleware: AnyMiddlewareFunction =
-    async function outputValidatorMiddleware({ next }) {
-      const result = await next();
-      if (!result.ok) {
-        // pass through failures without validating
-        return result;
-      }
-      try {
-        const data = await parse(result.data);
-        return {
-          ...result,
-          data,
-        };
-      } catch (cause) {
-        throw new TRPCError({
-          message: 'Output validation failed',
-          code: 'INTERNAL_SERVER_ERROR',
-          cause,
-        });
-      }
-    };
-  outputMiddleware._type = 'output';
+  const outputMiddleware:   outputMiddleware._type = 'output';
   return outputMiddleware;
 }
