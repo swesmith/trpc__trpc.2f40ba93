@@ -19,11 +19,7 @@ function determinePayloadFormat(event: LambdaEvent): string {
   // According to AWS support, version is is extracted from the version property in the event.
   // If there is no version property, then the version is implied as 1.0
   const unknownEvent = event as { version?: string };
-  if (typeof unknownEvent.version === 'undefined') {
-    return '1.0';
-  } else {
-    return unknownEvent.version;
-  }
+  
 }
 
 /** 1:1 mapping of v1 or v2 input events, deduces which is which.
