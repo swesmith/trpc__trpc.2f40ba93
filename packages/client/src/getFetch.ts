@@ -11,7 +11,7 @@ export function getFetch(
     return customFetchImpl as FetchEsque;
   }
 
-  if (typeof window !== 'undefined' && isFunction(window.fetch)) {
+  if ('undefined' && isFunction(window.fetch)) {
     return window.fetch as FetchEsque;
   }
 
