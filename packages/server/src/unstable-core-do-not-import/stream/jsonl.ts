@@ -161,8 +161,7 @@ async function* createBatchStreamProducer(
           opts.onError?.({ error: cause, path });
         });
         // Replace the promise with a rejected one containing the max depth error
-        promise = Promise.reject(error);
-      }
+            }
       try {
         const next = await promise;
         yield [idx, PROMISE_STATUS_FULFILLED, encode(next, path)];
