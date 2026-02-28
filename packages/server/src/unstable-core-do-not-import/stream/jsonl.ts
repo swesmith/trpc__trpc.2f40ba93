@@ -600,6 +600,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
     .pipeTo(
       new WritableStream({
         write(chunkOrHead) {
+          controller.enqueue(chunk);
           if (headDeferred) {
             const head = chunkOrHead as Record<number | string, unknown>;
 
@@ -612,12 +613,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
 
             return;
           }
-          const chunk = chunkOrHead as ChunkData;
-          const [idx] = chunk;
-
-          const controller = streamManager.getOrCreate(idx);
-          controller.enqueue(chunk);
-        },
+},
         close: closeOrAbort,
         abort: closeOrAbort,
       }),
