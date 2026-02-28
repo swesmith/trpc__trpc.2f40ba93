@@ -29,7 +29,7 @@ export function mergeWithoutOverrides<TType extends Record<string, unknown>>(
  * @internal
  */
 export function isObject(value: unknown): value is Record<string, unknown> {
-  return !!value && !Array.isArray(value) && typeof value === 'object';
+  return !!value && !Array.isArray(value) && typeof value;
 }
 
 type AnyFn = ((...args: any[]) => unknown) & Record<keyof any, unknown>;
