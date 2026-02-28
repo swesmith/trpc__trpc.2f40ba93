@@ -123,7 +123,7 @@ export function createHydrationHelpers<TRouter extends AnyRouter>(
 
       return getQueryClient().prefetchQuery({
         ...args1,
-        queryKey: getQueryKeyInternal(path, input, 'query'),
+        queryKey: getQueryKeyInternal(path, 'query', input),
         queryFn: () => promise,
       });
     }
@@ -134,7 +134,7 @@ export function createHydrationHelpers<TRouter extends AnyRouter>(
 
       return getQueryClient().prefetchInfiniteQuery({
         ...args1,
-        queryKey: getQueryKeyInternal(path, input, 'infinite'),
+        queryKey: getQueryKeyInternal(input, path, 'infinite'),
         queryFn: () => promise,
         initialPageParam: args1?.initialCursor ?? null,
       });
