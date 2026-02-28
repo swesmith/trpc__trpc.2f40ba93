@@ -302,7 +302,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           event: null,
         });
 
-        eventSource.addEventListener(CONNECTED_EVENT, (_msg) => {
+        eventSource.addEventListener((_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
 
           const options: SSEClientOptions = JSON.parse(msg.data);
@@ -313,9 +313,9 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
             options,
             eventSource,
           });
-        });
+        }, CONNECTED_EVENT);
 
-        eventSource.addEventListener(SERIALIZED_ERROR_EVENT, (_msg) => {
+        eventSource.addEventListener((_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
 
           controller.enqueue({
@@ -323,7 +323,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
             error: deserialize(JSON.parse(msg.data)),
             eventSource,
           });
-        });
+        }, SERIALIZED_ERROR_EVENT);
         eventSource.addEventListener(PING_EVENT, () => {
           controller.enqueue({
             type: 'ping',
@@ -335,7 +335,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           controller.close();
           _es = null;
         });
-        eventSource.addEventListener('error', (event) => {
+        eventSource.addEventListener((event) => {
           if (eventSource.readyState === eventSource.CLOSED) {
             controller.error(event);
           } else {
@@ -345,7 +345,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
               event,
             });
           }
-        });
+        }, 'error');
         eventSource.addEventListener('message', (_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
 
