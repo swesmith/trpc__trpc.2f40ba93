@@ -283,19 +283,7 @@ export function jsonlStreamProducer(opts: JSONLProducerOptions) {
   let stream = readableStreamFrom(createBatchStreamProducer(opts));
 
   const { serialize } = opts;
-  if (serialize) {
-    stream = stream.pipeThrough(
-      new TransformStream({
-        transform(chunk, controller) {
-          if (chunk === PING_SYM) {
-            controller.enqueue(PING_SYM);
-          } else {
-            controller.enqueue(serialize(chunk));
-          }
-        },
-      }),
-    );
-  }
+  
 
   return stream
     .pipeThrough(
