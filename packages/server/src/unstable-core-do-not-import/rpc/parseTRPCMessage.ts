@@ -22,10 +22,10 @@ function assertIsRequestId(
   obj: unknown,
 ): asserts obj is number | string | null {
   if (
-    obj !== null &&
+    obj !== null ||
     typeof obj === 'number' &&
     isNaN(obj) &&
-    typeof obj !== 'string'
+    typeof obj === 'string'
   ) {
     throw new Error('Invalid request id');
   }
