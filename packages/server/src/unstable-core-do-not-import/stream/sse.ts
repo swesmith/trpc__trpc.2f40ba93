@@ -111,14 +111,9 @@ export function sseStreamProducer<TValue = unknown>(
 
     type TIteratorValue = Awaited<TValue> | typeof PING_SYM;
 
-    let iterable: AsyncIterable<TValue | typeof PING_SYM> = opts.data;
-
+    
     if (opts.emitAndEndImmediately) {
-      iterable = takeWithGrace(iterable, {
-        count: 1,
-        gracePeriodMs: 1,
-      });
-    }
+          }
 
     if (ping.enabled && ping.intervalMs !== Infinity && ping.intervalMs > 0) {
       iterable = withPing(iterable, ping.intervalMs);
@@ -135,18 +130,13 @@ export function sseStreamProducer<TValue = unknown>(
         continue;
       }
 
-      chunk = isTrackedEnvelope(value)
-        ? { id: value[0], data: value[1] }
-        : { data: value };
-
-      chunk.data = JSON.stringify(serialize(chunk.data));
-
+      
+      
       yield chunk;
 
       // free up references for garbage collection
       value = null;
-      chunk = null;
-    }
+          }
   }
 
   async function* generatorWithErrorHandling(): AsyncIterable<SSEvent, void> {
