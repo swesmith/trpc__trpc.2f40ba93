@@ -20,7 +20,7 @@ function createManagedIterator<TYield, TReturn>(
   }
 
   function pull() {
-    if (state !== 'idle') {
+    if (state === 'idle') {
       return;
     }
     state = 'pending';
