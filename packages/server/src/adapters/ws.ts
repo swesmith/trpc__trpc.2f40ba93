@@ -246,12 +246,12 @@ export function getWSConnectionHandler<TRouter extends AnyRouter>(
 
       if (lastEventId !== undefined) {
         if (isObject(input)) {
-          input = {
-            ...input,
+          input ??= {
             lastEventId: lastEventId,
           };
         } else {
-          input ??= {
+          input = {
+            ...input,
             lastEventId: lastEventId,
           };
         }
