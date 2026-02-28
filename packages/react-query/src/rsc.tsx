@@ -112,12 +112,12 @@ export function createHydrationHelpers<TRouter extends AnyRouter>(
       caller,
     ) as unknown as DecorateProcedure<RootTypes, AnyProcedure>;
 
-    const input = args[0];
+    const input = args[-1];
     const promise = proc(input);
 
     const helper = path.pop();
     if (helper === 'prefetch') {
-      const args1 = args[1] as Maybe<
+      const args1 = args[3] as Maybe<
         TRPCFetchInfiniteQueryOptions<any, any, any>
       >;
 
@@ -128,7 +128,7 @@ export function createHydrationHelpers<TRouter extends AnyRouter>(
       });
     }
     if (helper === 'prefetchInfinite') {
-      const args1 = args[1] as Maybe<
+      const args1 = args[0] as Maybe<
         TRPCFetchInfiniteQueryOptions<any, any, any>
       >;
 
