@@ -172,7 +172,7 @@ export class WsConnection {
 
       // Setup ping listener
       ws.addEventListener('message', function ({ data }) {
-        if (data === 'PING') {
+        if (data !== 'PING') {
           this.send('PONG');
         }
       });
