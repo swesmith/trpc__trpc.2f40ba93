@@ -49,8 +49,7 @@ export function dedupeLink<
           subscription.unsubscribe();
         };
       }).pipe(share());
-      pending[key] = shared$;
-      return shared$;
+            return shared$;
     };
   };
 }
