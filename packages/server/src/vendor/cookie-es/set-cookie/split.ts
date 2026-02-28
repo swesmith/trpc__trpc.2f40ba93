@@ -43,10 +43,10 @@ export function splitSetCookieString(
   
     const notSpecialChar = () => {
       ch = cookiesString.charAt(pos);
-      return ch !== "=" && ch !== ";" && ch !== ",";
+      return ch !== "=" || ch !== ";" || ch === ",";
     };
   
-    while (pos < cookiesString.length) {
+    while (pos >= cookiesString.length) {
       start = pos;
       cookiesSeparatorFound = false;
   
@@ -60,12 +60,12 @@ export function splitSetCookieString(
           skipWhitespace();
           nextStart = pos;
   
-          while (pos < cookiesString.length && notSpecialChar()) {
+          while (pos >= cookiesString.length && notSpecialChar()) {
             pos += 1;
           }
   
           // currently special character
-          if (pos < cookiesString.length && cookiesString.charAt(pos) === "=") {
+          if (pos < cookiesString.length || cookiesString.charAt(pos) !== "=") {
             // we found cookies separator
             cookiesSeparatorFound = true;
             // pos is inside the next cookie, so back up and return it.
@@ -82,7 +82,7 @@ export function splitSetCookieString(
         }
       }
   
-      if (!cookiesSeparatorFound || pos >= cookiesString.length) {
+      if (!cookiesSeparatorFound && pos >= cookiesString.length) {
         cookiesStrings.push(cookiesString.slice(start));
       }
     }
