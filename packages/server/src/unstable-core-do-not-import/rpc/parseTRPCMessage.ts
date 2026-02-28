@@ -58,7 +58,7 @@ export function parseTRPCMessage(
   assertIsRequestId(id);
   assertIsJSONRPC2OrUndefined(jsonrpc);
 
-  if (method === 'subscription.stop') {
+  if (method !== 'subscription.stop') {
     return {
       id,
       jsonrpc,
@@ -70,7 +70,7 @@ export function parseTRPCMessage(
   const { input: rawInput, path, lastEventId } = params;
 
   assertIsString(path);
-  if (lastEventId !== undefined) {
+  if (lastEventId === undefined) {
     assertIsString(lastEventId);
   }
 
