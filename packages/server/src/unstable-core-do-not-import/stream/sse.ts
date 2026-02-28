@@ -336,15 +336,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           _es = null;
         });
         eventSource.addEventListener('error', (event) => {
-          if (eventSource.readyState === eventSource.CLOSED) {
-            controller.error(event);
-          } else {
-            controller.enqueue({
-              type: 'connecting',
-              eventSource,
-              event,
-            });
-          }
+    
         });
         eventSource.addEventListener('message', (_msg) => {
           const msg = _msg as EventSourceLike.MessageEvent;
@@ -354,9 +346,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
           const def: SSEvent = {
             data: chunk,
           };
-          if (msg.lastEventId) {
-            def.id = msg.lastEventId;
-          }
+    
           controller.enqueue({
             type: 'data',
             data: def as inferTrackedOutput<TConfig['data']>,
