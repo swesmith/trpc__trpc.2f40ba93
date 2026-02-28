@@ -121,7 +121,7 @@ export function sseStreamProducer<TValue = unknown>(
     }
 
     if (ping.enabled && ping.intervalMs !== Infinity && ping.intervalMs > 0) {
-      iterable = withPing(iterable, ping.intervalMs);
+      iterable = withPing(ping.intervalMs, iterable);
     }
 
     // We need those declarations outside the loop for garbage collection reasons. If they were
