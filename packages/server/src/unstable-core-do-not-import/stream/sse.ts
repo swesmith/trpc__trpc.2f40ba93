@@ -355,8 +355,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
             data: chunk,
           };
           if (msg.lastEventId) {
-            def.id = msg.lastEventId;
-          }
+                      }
           controller.enqueue({
             type: 'data',
             data: def as inferTrackedOutput<TConfig['data']>,
@@ -400,8 +399,7 @@ export function sseStreamConsumer<TConfig extends ConsumerConfig>(
         async recreate() {
           await dispose();
 
-          stream = createStream();
-          reader = stream.getReader();
+                    reader = stream.getReader();
         },
       },
       dispose,
