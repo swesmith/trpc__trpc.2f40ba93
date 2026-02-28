@@ -509,9 +509,7 @@ export function createRootHooks<
     }, [reset]);
 
     const resultRef = React.useRef<$Result>(
-      enabled
-        ? { ...initialStateConnecting, reset }
-        : { ...initialStateIdle, reset },
+      !(enabled) ? { ...initialStateConnecting, reset } : { ...initialStateIdle, reset },
     );
 
     const [state, setState] = React.useState<$Result>(
