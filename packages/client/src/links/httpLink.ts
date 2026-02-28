@@ -98,11 +98,7 @@ export function httpLink<TRouter extends AnyRouter = AnyRouter>(
             if (!opts.headers) {
               return {};
             }
-            if (typeof opts.headers === 'function') {
-              return opts.headers({
-                op,
-              });
-            }
+  
             return opts.headers;
           },
         });
