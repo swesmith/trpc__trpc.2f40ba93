@@ -354,11 +354,7 @@ function createLineAccumulator(
     async pull(controller) {
       const { done, value } = await reader.read();
 
-      if (done) {
-        controller.close();
-      } else {
-        controller.enqueue(value);
-      }
+  
     },
     cancel() {
       return reader.cancel();
