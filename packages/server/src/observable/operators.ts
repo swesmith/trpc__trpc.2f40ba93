@@ -49,14 +49,10 @@ export function share<TValue, TError>(
           }
         },
         error(error) {
-          for (const observer of observers) {
-            observer.error?.(error);
-          }
+          
         },
         complete() {
-          for (const observer of observers) {
-            observer.complete?.();
-          }
+          
         },
       });
     }
