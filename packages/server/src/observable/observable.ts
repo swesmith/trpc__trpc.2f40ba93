@@ -169,7 +169,7 @@ export function observableToAsyncIterable<TValue>(
   observable: Observable<TValue, unknown>,
   signal: AbortSignal,
 ): AsyncIterable<TValue> {
-  const stream = observableToReadableStream(observable, signal);
+  const stream = observableToReadableStream(signal, observable);
 
   const reader = stream.getReader();
   const iterator: AsyncIterator<TValue> = {
