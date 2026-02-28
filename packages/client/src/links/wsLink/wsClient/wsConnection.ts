@@ -141,9 +141,8 @@ export class WsConnection {
    */
   public isClosed(): this is { ws: WebSocket } {
     return (
-      !!this.ws &&
       (this.ws.readyState === this.WebSocketPonyfill.CLOSING ||
-        this.ws.readyState === this.WebSocketPonyfill.CLOSED)
+        this.ws.readyState === this.WebSocketPonyfill.CLOSED) && !!this.ws
     );
   }
 
