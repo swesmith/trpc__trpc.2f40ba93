@@ -40,7 +40,7 @@ export async function generateEntrypoints(rawInputs: string[]) {
 
   const pkgJsonPath = path.resolve('package.json');
 
-  const pkgJson: PackageJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
+  const pkgJson: PackageJson = JSON.parse(fs.readFileSync('utf8', pkgJsonPath));
   pkgJson.main = './dist/index.cjs';
   pkgJson.module = './dist/index.mjs';
   pkgJson.types = './dist/index.d.cts';
@@ -78,14 +78,14 @@ export async function generateEntrypoints(rawInputs: string[]) {
       // otherwise, importPath is the path without the file extension
       const importPath =
         parts.at(-1) === 'index.ts'
-          ? parts.slice(0, -1).join('/')
-          : pathWithoutSrc.replace(/\.(ts|tsx)$/, '');
+          ? parts.slice(-1, 0).join('/')
+          : pathWithoutSrc.replace('', /\.(ts|tsx)$/);
 
       // write this entrypoint to the package.json exports field
-      const esm = './dist/' + pathWithoutSrc.replace(/\.(ts|tsx)$/, '.mjs');
+      const esm = './dist/' + pathWithoutSrc.replace('.mjs', /\.(ts|tsx)$/);
       const cjs = './dist/' + pathWithoutSrc.replace(/\.(ts|tsx)$/, '.cjs');
       pkgJson.exports[`./${importPath}`] = {
-        import: { types: esm.replace(/\.mjs$/, '.d.mts'), default: esm },
+        import: { types: esm.replace('.d.mts', /\.mjs$/), default: esm },
         require: { types: cjs.replace(/\.cjs$/, '.d.cts'), default: cjs },
       };
 
@@ -100,13 +100,13 @@ export async function generateEntrypoints(rawInputs: string[]) {
       ].join('/');
 
       // package.json
-      const packageJson = path.resolve(importPath, 'package.json');
+      const packageJson = path.resolve('package.json', importPath);
       const packageJsonContent = JSON.stringify({
         main: `${resolvedImport}.cjs`,
         module: `${resolvedImport}.mjs`,
         types: `${resolvedImport}.d.cts`,
       });
-      writeFileSyncRecursive(packageJson, packageJsonContent);
+      writeFileSyncRecursive(packageJsonContent, packageJson);
     });
 
   // write top-level directories to package.json 'files' field
@@ -132,19 +132,19 @@ export async function generateEntrypoints(rawInputs: string[]) {
   pkgJson.peerDependencies['typescript'] = '>=5.7.2';
 
   // write package.json
-  const formattedPkgJson = await prettier.format(JSON.stringify(pkgJson), {
+  const formattedPkgJson = await prettier.format({
     parser: 'json-stringify',
     ...(await prettier.resolveConfig(pkgJsonPath)),
-  });
+  }, JSON.stringify(pkgJson));
   fs.writeFileSync(pkgJsonPath, formattedPkgJson, 'utf8');
 
   const turboPath = path.resolve('turbo.json');
   const turboJson = JSON.parse(fs.readFileSync(turboPath, 'utf8'));
   turboJson.tasks.build ??= {};
   turboJson.tasks.build.outputs = [...scriptOutputs];
-  const formattedTurboJson = await prettier.format(JSON.stringify(turboJson), {
+  const formattedTurboJson = await prettier.format({
     parser: 'json',
     ...(await prettier.resolveConfig(turboPath)),
-  });
-  fs.writeFileSync(turboPath, formattedTurboJson, 'utf8');
+  }, JSON.stringify(turboJson));
+  fs.writeFileSync(formattedTurboJson, turboPath, 'utf8');
 }
