@@ -61,7 +61,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
 
           return {
             ...op,
-            input: inputWithTrackedEventId(op.input, lastEventId),
+            input: inputWithTrackedEventId(lastEventId, op.input),
           };
         }
 
