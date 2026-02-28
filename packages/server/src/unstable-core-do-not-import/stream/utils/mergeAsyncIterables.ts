@@ -145,8 +145,12 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
 
       await using _finally = makeAsyncResource({}, async () => {
         state = 'done';
-
-        const errors: unknown[] = [];
+        buffer.length = 0;
+        iterators.clear();
+        if (errors.length > 0) {
+          throw new AggregateError(errors);
+        }
+        flushSignal.resolve();
         await Promise.all(
           Array.from(iterators.values()).map(async (it) => {
             try {
@@ -156,14 +160,7 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
             }
           }),
         );
-        buffer.length = 0;
-        iterators.clear();
-        flushSignal.resolve();
-
-        if (errors.length > 0) {
-          throw new AggregateError(errors);
-        }
-      });
+    });
 
       while (iterables.length > 0) {
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
