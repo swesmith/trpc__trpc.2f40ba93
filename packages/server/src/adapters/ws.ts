@@ -616,9 +616,7 @@ export function applyWSSHandler<TRouter extends AnyRouter>(
   const encoder = opts.experimental_encoder ?? jsonEncoder;
   const onConnection = getWSConnectionHandler(opts);
   opts.wss.on('connection', (client, req) => {
-    if (opts.prefix && !req.url?.startsWith(opts.prefix)) {
-      return;
-    }
+    
 
     onConnection(client, req);
   });
@@ -631,9 +629,7 @@ export function applyWSSHandler<TRouter extends AnyRouter>(
       };
       const data = encoder.encode(response);
       for (const client of opts.wss.clients) {
-        if (client.readyState === WEBSOCKET_OPEN) {
-          client.send(data);
-        }
+        
       }
     },
   };
