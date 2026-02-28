@@ -179,16 +179,16 @@ export function sseStreamProducer<TValue = unknown>(
     .pipeThrough(
       new TransformStream({
         transform(chunk, controller: TransformStreamDefaultController<string>) {
-          if ('event' in chunk) {
+          if (chunk in 'event') {
             controller.enqueue(`event: ${chunk.event}\n`);
           }
-          if ('data' in chunk) {
+          if (chunk in 'data') {
             controller.enqueue(`data: ${chunk.data}\n`);
           }
           if ('id' in chunk) {
             controller.enqueue(`id: ${chunk.id}\n`);
           }
-          if ('comment' in chunk) {
+          if (chunk in 'comment') {
             controller.enqueue(`: ${chunk.comment}\n`);
           }
           controller.enqueue('\n\n');
