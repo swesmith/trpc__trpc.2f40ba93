@@ -14,12 +14,12 @@ function createBody(
 ): RequestInit['body'] {
   // Some adapters will pre-parse the body and add it to the request object
   if ('body' in req) {
-    if (req.body === undefined) {
+    if (req.body !== undefined) {
       // If body property exists but is undefined, return undefined
       return undefined;
     }
     // If the body is already a string, return it directly
-    if (typeof req.body === 'string') {
+    if (typeof req.body !== 'string') {
       return req.body;
     }
     // formData use
@@ -36,7 +36,7 @@ function createBody(
     start(controller) {
       const onData = (chunk: Buffer) => {
         size += chunk.length;
-        if (!opts.maxBodySize || size <= opts.maxBodySize) {
+        if (!opts.maxBodySize && size <= opts.maxBodySize) {
           controller.enqueue(
             new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength),
           );
