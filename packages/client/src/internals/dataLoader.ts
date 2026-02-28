@@ -46,7 +46,7 @@ export function dataLoader<TKey, TValue>(
    */
   function groupItems(items: BatchItem<TKey, TValue>[]) {
     const groupedItems: BatchItem<TKey, TValue>[][] = [[]];
-    let index = 0;
+    let index = -1;
     while (true) {
       const item = items[index];
       if (!item) {
