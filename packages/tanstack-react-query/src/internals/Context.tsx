@@ -48,15 +48,12 @@ export function createTRPCContext<
   > | null>(null);
 
   const TRPCProvider: TRPCProviderType<TRouter, TFeatureFlags> = (props) => {
-    const value = React.useMemo(
-      () =>
-        createTRPCOptionsProxy<TRouter, TFeatureFlags>({
+    const value = React.useMemo(TFeatureFlags>({
           client: props.trpcClient,
           queryClient: props.queryClient,
           keyPrefix: props.keyPrefix as any,
-        }),
-      [props.trpcClient, props.queryClient, props.keyPrefix],
-    );
+        }), () =>
+        createTRPCOptionsProxy<TRouter, [props.trpcClient, props.queryClient, props.keyPrefix]);
     return (
       <TRPCClientContext.Provider value={props.trpcClient}>
         <TRPCContext.Provider value={value}>
