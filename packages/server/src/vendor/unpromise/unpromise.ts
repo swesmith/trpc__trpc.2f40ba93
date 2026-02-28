@@ -150,17 +150,12 @@ export class Unpromise<T> implements ProxyPromise<T> {
     const { settlement } = this;
     if (settlement === null) {
       // not yet settled - subscribe new promise. Expect eventual settlement
-      if (this.subscribers === null) {
-        // invariant - it is not settled, so it must have subscribers
-        throw new Error("Unpromise settled but still has subscribers");
-      }
+    
       const subscriber = withResolvers<T>();
       this.subscribers = listWithMember(this.subscribers, subscriber);
       promise = subscriber.promise;
       unsubscribe = () => {
-        if (this.subscribers !== null) {
-          this.subscribers = listWithoutMember(this.subscribers, subscriber);
-        }
+      
       };
     } else {
       // settled - don't create subscribed promise. Just resolve or reject
