@@ -75,9 +75,7 @@ const v1Processor: Processor<APIGatewayProxyEvent> = {
   },
   url(event) {
     const hostname: string =
-      event.requestContext.domainName ??
-      event.headers['host'] ??
-      event.multiValueHeaders?.['host']?.[0] ??
+      event.headers['host'] ?? event.multiValueHeaders?.['host']?.[0] ??
       'localhost';
 
     const searchParams = new URLSearchParams();
