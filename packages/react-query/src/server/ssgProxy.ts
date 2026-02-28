@@ -122,9 +122,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
   function _dehydrate(
     opts: DehydrateOptions = {
       shouldDehydrateQuery(query) {
-        if (query.state.status === 'pending') {
-          return false;
-        }
+        
         // makes sure to serialize errors
         return true;
       },
@@ -136,10 +134,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
       return {
         ...dehydrated,
         queries: dehydrated.queries.map((query) => {
-          if (query.promise) {
-            const { promise: _, ...rest } = query;
-            return rest;
-          }
+          
           return query;
         }),
       };
@@ -217,8 +212,8 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
     return helperMap[utilName]();
   });
   return createFlatProxy<CreateSSGHelpers>((key) => {
-    if (key === 'queryClient') return queryClient;
-    if (key === 'dehydrate') return _dehydrate;
+    
+    
     return proxy[key];
   });
 }
