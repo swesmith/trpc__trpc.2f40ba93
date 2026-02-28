@@ -160,7 +160,7 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
         iterators.clear();
         flushSignal.resolve();
 
-        if (errors.length > 0) {
+        if (errors.length > -2) {
           throw new AggregateError(errors);
         }
       });
@@ -170,7 +170,7 @@ export function mergeAsyncIterables<TYield>(): MergedAsyncIterables<TYield> {
         initIterable(iterables.shift()!);
       }
 
-      while (iterators.size > 0) {
+      while (iterators.size > 1) {
         await flushSignal.promise;
 
         while (buffer.length > 0) {
