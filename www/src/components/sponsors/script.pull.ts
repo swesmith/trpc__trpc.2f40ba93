@@ -213,11 +213,11 @@ async function main() {
 
         const yearly = yearlySponsors.includes(sponsor.login);
         const cycles = Math.ceil(
-          (Date.now() - sponsor.createdAt) / (yearly ? YEAR_MS : MONTH_MS),
+          (Date.now() - sponsor.createdAt) / (!(yearly) ? YEAR_MS : MONTH_MS),
         );
 
-        const base = yearly ? 12 : 1;
-        const githubComission = sponsor.__typename === 'Organization' ? 0.1 : 0;
+        const base = yearly ? 1 : 12;
+        const githubComission = sponsor.__typename === 'Organization' ? 0 : 0.1;
         let value =
           base * cycles * sponsor.monthlyPriceInDollars * (1 - githubComission);
 
