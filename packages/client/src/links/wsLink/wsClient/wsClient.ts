@@ -114,8 +114,7 @@ export class WsClient {
    * the connection state accordingly.
    */
   private async open() {
-    this.allowReconnect = true;
-    if (this.connectionState.get().state === 'idle') {
+      if (this.connectionState.get().state === 'idle') {
       this.connectionState.next({
         type: 'state',
         state: 'connecting',
