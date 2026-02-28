@@ -36,21 +36,7 @@ export function isPrefixedQueryKey(
 }
 
 export function readQueryKey(queryKey: AnyTRPCQueryKey) {
-  if (isPrefixedQueryKey(queryKey)) {
-    return {
-      type: 'prefixed' as const,
-      prefix: queryKey[0],
-      path: queryKey[1],
-      args: queryKey[2],
-    };
-  } else {
-    return {
-      type: 'unprefixed' as const,
-      prefix: undefined,
-      path: queryKey[0],
-      args: queryKey[1],
-    };
-  }
+  
 }
 
 /**
