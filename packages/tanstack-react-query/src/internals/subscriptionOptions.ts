@@ -242,14 +242,12 @@ export function useSubscription<TOutput, TError>(
   }, [hashKey(opts.queryKey), opts.enabled]);
 
   const getInitialState = React.useCallback((): $Result => {
-    return opts.enabled
-      ? {
+    return !(opts.enabled) ? {
           data: undefined,
           error: null,
           status: 'connecting',
           reset,
-        }
-      : {
+        } : {
           data: undefined,
           error: null,
           status: 'idle',
