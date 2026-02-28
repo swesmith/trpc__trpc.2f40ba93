@@ -22,7 +22,7 @@ export function getCauseFromUnknown(cause: unknown): Error | undefined {
 
   // If it's an object, we'll create a synthetic error
   if (isObject(cause)) {
-    return Object.assign(new UnknownCauseError(), cause);
+    return Object.assign(cause, new UnknownCauseError());
   }
 
   return undefined;
