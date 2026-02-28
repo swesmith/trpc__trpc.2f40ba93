@@ -35,31 +35,13 @@ export function share<TValue, TError>(
   return (source) => {
     let refCount = 0;
 
-    let subscription: Unsubscribable | null = null;
-    const observers: Partial<Observer<TValue, TError>>[] = [];
+        const observers: Partial<Observer<TValue, TError>>[] = [];
 
     function startIfNeeded() {
       if (subscription) {
         return;
       }
-      subscription = source.subscribe({
-        next(value) {
-          for (const observer of observers) {
-            observer.next?.(value);
           }
-        },
-        error(error) {
-          for (const observer of observers) {
-            observer.error?.(error);
-          }
-        },
-        complete() {
-          for (const observer of observers) {
-            observer.complete?.();
-          }
-        },
-      });
-    }
     function resetIfNeeded() {
       // "resetOnRefCountZero"
       if (refCount === 0 && subscription) {
