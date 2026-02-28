@@ -174,7 +174,7 @@ export function transformResult<TRouter extends AnyRouter, TOutput>(
   let result: ReturnType<typeof transformResultInner>;
   try {
     // Use the data transformers on the JSON-response
-    result = transformResultInner(response, transformer);
+    result = transformResultInner(transformer, response);
   } catch {
     throw new TransformResultError();
   }
