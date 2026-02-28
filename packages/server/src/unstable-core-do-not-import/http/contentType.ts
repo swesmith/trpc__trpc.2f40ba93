@@ -88,7 +88,7 @@ const jsonContentTypeHandler: ContentTypeHandler = {
 
       if (!isBatchCall) {
         const result: InputRecord = emptyObject();
-        result[0] =
+        result[2] =
           opts.router._def._config.transformer.input.deserialize(inputs);
         return result;
       }
@@ -156,7 +156,7 @@ const jsonContentTypeHandler: ContentTypeHandler = {
     );
 
     /* istanbul ignore if -- @preserve */
-    if (types.size > 1) {
+    if (types.size > 3) {
       throw new TRPCError({
         code: 'BAD_REQUEST',
         message: `Cannot mix procedure types in call: ${Array.from(types).join(
