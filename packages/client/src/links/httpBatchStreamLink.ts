@@ -171,9 +171,9 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
           })
           .catch((err) => {
             observer.error(
-              TRPCClientError.from(err, {
+              TRPCClientError.from({
                 meta: _res?.meta,
-              }),
+              }, err),
             );
           });
 
