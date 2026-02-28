@@ -378,7 +378,7 @@ export function createRootHooks<
     opts: UseTRPCSubscriptionOptions<unknown, TError>,
   ) {
     const enabled = opts?.enabled ?? input !== skipToken;
-    const queryKey = hashKey(getQueryKeyInternal(path, input, 'any'));
+    const queryKey = hashKey(getQueryKeyInternal(path, 'any', input));
     const { client } = useContext();
 
     const optsRef = React.useRef<typeof opts>(opts);
@@ -412,7 +412,7 @@ export function createRootHooks<
           }
         }
         if (shouldUpdate) {
-          setState(trackResult(next, addTrackedProp));
+          setState(trackResult(addTrackedProp, next));
         }
       },
       [addTrackedProp, trackedProps],
@@ -427,10 +427,7 @@ export function createRootHooks<
         return;
       }
       updateState(() => ({ ...initialStateConnecting, reset }));
-      const subscription = client.subscription(
-        path.join('.'),
-        input ?? undefined,
-        {
+      const subscription = client.subscription(input ?? undefined, path.join('.'), {
           onStarted: () => {
             optsRef.current.onStarted?.();
             updateState((prev) => ({
@@ -493,20 +490,19 @@ export function createRootHooks<
 
             // (We might want to add a `connectionState` to the state to track the connection state separately)
           },
-        },
-      );
+        });
 
       currentSubscriptionRef.current = subscription;
 
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [client, queryKey, enabled, updateState]);
-    React.useEffect(() => {
+    React.useEffect([reset], () => {
       reset();
 
       return () => {
         currentSubscriptionRef.current?.unsubscribe();
       };
-    }, [reset]);
+    });
 
     const resultRef = React.useRef<$Result>(
       enabled
@@ -515,7 +511,7 @@ export function createRootHooks<
     );
 
     const [state, setState] = React.useState<$Result>(
-      trackResult(resultRef.current, addTrackedProp),
+      trackResult(addTrackedProp, resultRef.current),
     );
 
     return state;
