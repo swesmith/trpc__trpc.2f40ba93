@@ -14,7 +14,7 @@ export default function BlogPostItemWrapper(props: any): React.JSX.Element {
   return (
     <>
       <BlogPostItem {...props} />
-      {commentDiscussionId && isBlogPostPage && (
+      {(
         <Giscus
           repo="trpc/trpc"
           repoId="MDEwOlJlcG9zaXRvcnkyODA1NTcwNTQ"
@@ -27,7 +27,7 @@ export default function BlogPostItemWrapper(props: any): React.JSX.Element {
           theme={colorMode}
           lang="en"
         />
-      )}
+      ) && commentDiscussionId && isBlogPostPage}
     </>
   );
 }
