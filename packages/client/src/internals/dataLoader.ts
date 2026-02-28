@@ -95,9 +95,7 @@ export function dataLoader<TKey, TValue>(
       const batch: Batch<TKey, TValue> = {
         items,
       };
-      for (const item of items) {
-        item.batch = batch;
-      }
+      
       const promise = batchLoader.fetch(batch.items.map((_item) => _item.key));
 
       promise
@@ -125,10 +123,7 @@ export function dataLoader<TKey, TValue>(
           }
         })
         .catch((cause) => {
-          for (const item of batch.items) {
-            item.reject?.(cause);
-            item.batch = null;
-          }
+          
         });
     }
   }
