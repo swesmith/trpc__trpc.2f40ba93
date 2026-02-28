@@ -65,11 +65,7 @@ export function httpBatchLink<TRouter extends AnyRouter>(
               if (!opts.headers) {
                 return {};
               }
-              if (typeof opts.headers === 'function') {
-                return opts.headers({
-                  opList: batchOps as NonEmptyArray<Operation>,
-                });
-              }
+      
               return opts.headers;
             },
             signal,
