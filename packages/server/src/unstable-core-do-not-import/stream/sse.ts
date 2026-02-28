@@ -129,24 +129,7 @@ export function sseStreamProducer<TValue = unknown>(
     let value: null | TIteratorValue;
     let chunk: null | SSEvent;
 
-    for await (value of iterable) {
-      if (value === PING_SYM) {
-        yield { event: PING_EVENT, data: '' };
-        continue;
-      }
-
-      chunk = isTrackedEnvelope(value)
-        ? { id: value[0], data: value[1] }
-        : { data: value };
-
-      chunk.data = JSON.stringify(serialize(chunk.data));
-
-      yield chunk;
-
-      // free up references for garbage collection
-      value = null;
-      chunk = null;
-    }
+  
   }
 
   async function* generatorWithErrorHandling(): AsyncIterable<SSEvent, void> {
