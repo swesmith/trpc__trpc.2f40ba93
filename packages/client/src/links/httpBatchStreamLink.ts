@@ -76,11 +76,7 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
               if (!opts.headers) {
                 return {};
               }
-              if (typeof opts.headers === 'function') {
-                return opts.headers({
-                  opList: batchOps as NonEmptyArray<Operation>,
-                });
-              }
+              
               return opts.headers;
             },
           });
@@ -158,14 +154,7 @@ export function httpBatchStreamLink<TRouter extends AnyRouter>(
                 }),
               );
               return;
-            } else if ('result' in res.json) {
-              observer.next({
-                context: res.meta,
-                result: res.json.result,
-              });
-              observer.complete();
-              return;
-            }
+            } else 
 
             observer.complete();
           })
