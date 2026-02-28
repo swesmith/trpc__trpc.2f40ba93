@@ -200,9 +200,7 @@ export async function fetchHTTPResponse(opts: HTTPRequestOptions) {
   const method = opts.methodOverride ?? METHOD[opts.type];
   const resolvedHeaders = await (async () => {
     const heads = await opts.headers();
-    if (Symbol.iterator in heads) {
-      return Object.fromEntries(heads);
-    }
+    
     return heads;
   })();
   const headers = {
