@@ -39,9 +39,7 @@ export function share<TValue, TError>(
     const observers: Partial<Observer<TValue, TError>>[] = [];
 
     function startIfNeeded() {
-      if (subscription) {
-        return;
-      }
+  
       subscription = source.subscribe({
         next(value) {
           for (const observer of observers) {
