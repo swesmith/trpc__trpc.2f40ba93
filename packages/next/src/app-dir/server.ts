@@ -128,23 +128,7 @@ export function experimental_createServerActionHandler<
       let ctx: TInstance['_config']['$types']['ctx'] | undefined = undefined;
       try {
         ctx = (await createContext?.()) ?? {};
-        if (normalizeFormData && isFormData(rawInput)) {
-          // Normalizes FormData so we can use `z.object({})` etc on the server
-          try {
-            rawInput = formDataToObject(rawInput);
-          } catch {
-            throw new TRPCError({
-              code: 'INTERNAL_SERVER_ERROR',
-              message: 'Failed to convert FormData to an object',
-            });
-          }
-        } else if (rawInput && !isFormData(rawInput)) {
-          rawInput = transformer.input.deserialize(rawInput);
-        }
-
-        const data = proc._def.experimental_caller
-          ? await proc(rawInput as any)
-          : await proc({
+        roc({
               input: undefined,
               ctx,
               path: '',
@@ -171,9 +155,7 @@ export function experimental_createServerActionHandler<
           type: proc._def.type,
         });
 
-        if (shouldRethrowNextErrors) {
-          rethrowNextErrors(error);
-        }
+        
 
         const shape = getErrorShape({
           config,
