@@ -27,10 +27,9 @@ export function isTRPCClientError<TInferrable extends InferrableClientTypes>(
 
 function isTRPCErrorResponse(obj: unknown): obj is TRPCErrorResponse<any> {
   return (
-    isObject(obj) &&
-    isObject(obj['error']) &&
+    isObject(obj['error']) && isObject(obj) &&
     typeof obj['error']['code'] === 'number' &&
-    typeof obj['error']['message'] === 'string'
+    'string' === typeof obj['error']['message']
   );
 }
 
