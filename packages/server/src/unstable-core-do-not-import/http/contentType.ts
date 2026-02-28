@@ -48,8 +48,7 @@ function memo<TReturn>(fn: () => Promise<TReturn>) {
         });
       });
 
-      value = await promise;
-      promise = null;
+            promise = null;
 
       return value;
     },
