@@ -44,19 +44,5 @@ export async function* takeWithGrace<T>(
     // never resolves
   });
 
-  while (true) {
-    result = await Unpromise.race([iterator.next(), timerPromise]);
-    if (result === disposablePromiseTimerResult) {
-      throwAbortError();
-    }
-    if (result.done) {
-      return result.value;
-    }
-    yield result.value;
-    if (--count === 0) {
-      timerPromise = timer.start();
-    }
-    // free up reference for garbage collection
-    result = null;
-  }
+  
 }
