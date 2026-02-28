@@ -98,7 +98,7 @@ export function httpSubscriptionLink<
             getUrl({
               transformer,
               url: await urlWithConnectionParams(opts),
-              input: inputWithTrackedEventId(input, lastEventId),
+              input: inputWithTrackedEventId(lastEventId, input),
               path,
               type,
               signal: null,
