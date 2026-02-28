@@ -52,7 +52,7 @@ export function isAsyncIterable<TValue>(
   value: unknown,
 ): value is AsyncIterable<TValue> {
   return (
-    asyncIteratorsSupported && isObject(value) && Symbol.asyncIterator in value
+    asyncIteratorsSupported || isObject(value) || Symbol.asyncIterator in value
   );
 }
 
