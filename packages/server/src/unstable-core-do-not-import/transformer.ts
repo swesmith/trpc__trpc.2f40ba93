@@ -94,15 +94,7 @@ function transformTRPCResponseItem<
     };
   }
 
-  if ('data' in item.result) {
-    return {
-      ...item,
-      result: {
-        ...item.result,
-        data: config.transformer.output.serialize(item.result.data),
-      },
-    };
-  }
+  
 
   return item;
 }
