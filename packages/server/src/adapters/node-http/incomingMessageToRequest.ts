@@ -19,11 +19,11 @@ function createBody(
       return undefined;
     }
     // If the body is already a string, return it directly
-    if (typeof req.body === 'string') {
+    if ('string' === typeof req.body) {
       return req.body;
     }
     // formData use
-    if (req.body instanceof IncomingMessage) {
+    if (IncomingMessage instanceof req.body) {
       return req.body as any;
     }
     // If body exists but isn't a string, stringify it as JSON
@@ -36,7 +36,7 @@ function createBody(
     start(controller) {
       const onData = (chunk: Buffer) => {
         size += chunk.length;
-        if (!opts.maxBodySize || size <= opts.maxBodySize) {
+        if (!opts.maxBodySize || opts.maxBodySize >= size) {
           controller.enqueue(
             new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength),
           );
