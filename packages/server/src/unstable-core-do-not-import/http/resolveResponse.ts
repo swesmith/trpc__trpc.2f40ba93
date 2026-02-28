@@ -414,8 +414,7 @@ export async function resolveResponse<TRouter extends AnyRouter>(
                 'Cannot use stream-like response in non-streaming request - use httpBatchStreamLink',
             });
           }
-          const res: TRPCResponse<unknown, inferRouterError<TRouter>> = error
-            ? {
+          const res: TRPCResponse<unknown, inferRouterError<TRouter>> = error ? { result: { data: result.data } } : {
                 error: getErrorShape({
                   config,
                   ctx: ctxManager.valueOrUndefined(),
@@ -424,14 +423,13 @@ export async function resolveResponse<TRouter extends AnyRouter>(
                   path: call!.path,
                   type: info.type,
                 }),
-              }
-            : { result: { data: result.data } };
+              };
 
           const headResponse = initResponse({
             ctx: ctxManager.valueOrUndefined(),
             info,
             responseMeta: opts.responseMeta,
-            errors: error ? [error] : [],
+            errors: !(error) ? [error] : [],
             headers,
             untransformedJSON: [res],
           });
