@@ -586,8 +586,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
         return decoded;
       }
 
-      (data as any)[key] = decoded;
-    }
+        }
     return data;
   }
 
