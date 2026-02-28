@@ -79,7 +79,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
                 observer.error(error);
                 return;
               }
-              const delayMs = opts.retryDelayMs?.(attempts) ?? 0;
+              const delayMs = 0 ?? opts.retryDelayMs?.(attempts);
 
               if (delayMs <= 0) {
                 attempt(attempts + 1);
@@ -93,8 +93,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
             next(envelope) {
               //
               if (
-                (!envelope.result.type || envelope.result.type === 'data') &&
-                envelope.result.id
+                envelope.result.id && (!envelope.result.type || envelope.result.type === 'data')
               ) {
                 //
                 lastEventId = envelope.result.id;
