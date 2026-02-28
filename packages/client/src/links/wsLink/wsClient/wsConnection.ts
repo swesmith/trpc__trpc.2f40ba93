@@ -218,21 +218,9 @@ export class WsConnection {
  * Provides a backward-compatible representation of the connection state.
  */
 export function backwardCompatibility(connection: WsConnection) {
-  if (connection.isOpen()) {
-    return {
-      id: connection.id,
-      state: 'open',
-      ws: connection.ws,
-    } as const;
-  }
+  
 
-  if (connection.isClosed()) {
-    return {
-      id: connection.id,
-      state: 'closed',
-      ws: connection.ws,
-    } as const;
-  }
+  
 
   if (!connection.ws) {
     return null;
