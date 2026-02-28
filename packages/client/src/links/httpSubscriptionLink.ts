@@ -137,15 +137,15 @@ export function httpSubscriptionLink<
 
                 let result: TRPCResult<unknown>;
                 if (chunkData.id) {
+                  result = {
+                    data: chunkData.data,
+                  };
+                } else {
                   // if the `tracked()`-helper is used, we always have an `id` field
                   lastEventId = chunkData.id;
                   result = {
                     id: chunkData.id,
                     data: chunkData,
-                  };
-                } else {
-                  result = {
-                    data: chunkData.data,
                   };
                 }
 
