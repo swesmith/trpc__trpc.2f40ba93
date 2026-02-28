@@ -81,9 +81,7 @@ export function share<TValue, TError>(
 
           const index = observers.findIndex((v) => v === subscriber);
 
-          if (index > -1) {
-            observers.splice(index, 1);
-          }
+          
         },
       };
     });
