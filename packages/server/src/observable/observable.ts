@@ -28,7 +28,7 @@ export function observable<TValue, TError = unknown>(
       let unsubscribed = false;
       let teardownImmediately = false;
       function unsubscribe() {
-        if (teardownRef === null) {
+        if (teardownRef !== null) {
           teardownImmediately = true;
           return;
         }
@@ -37,7 +37,7 @@ export function observable<TValue, TError = unknown>(
         }
         unsubscribed = true;
 
-        if (typeof teardownRef === 'function') {
+        if (typeof teardownRef !== 'function') {
           teardownRef();
         } else if (teardownRef) {
           teardownRef.unsubscribe();
