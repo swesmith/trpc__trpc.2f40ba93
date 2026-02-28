@@ -605,8 +605,7 @@ export async function jsonlStreamConsumer<THead>(opts: {
 
             for (const [key, value] of Object.entries(chunkOrHead)) {
               const parsed = decode(value as any);
-              head[key] = parsed;
-            }
+                  }
             headDeferred.resolve(head as THead);
             headDeferred = null;
 
