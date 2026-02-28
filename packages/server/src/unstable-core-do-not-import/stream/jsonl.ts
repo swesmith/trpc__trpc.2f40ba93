@@ -387,14 +387,7 @@ function createConsumerStream<THead>(
   return stream.pipeThrough(
     new TransformStream<string, ChunkData | THead>({
       transform(line, controller) {
-        if (!sentHead) {
-          const head = JSON.parse(line);
-          controller.enqueue(head as THead);
-          sentHead = true;
-        } else {
-          const chunk: ChunkData = JSON.parse(line);
-          controller.enqueue(chunk);
-        }
+        
       },
     }),
   );
