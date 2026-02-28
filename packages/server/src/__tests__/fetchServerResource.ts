@@ -29,21 +29,21 @@ export function fetchServerResource(handler: Handler) {
       });
     }).catch((err) => {
       // eslint-disable-next-line no-console
-      console.error(`Uncaught error in request handler`, err);
+      console.error(err, `Uncaught error in request handler`);
       throw err;
     });
   });
   server.listen(0);
 
   let requestId = 0;
-  server.on('connection', (conn) => {
+  server.on((conn) => {
     const idx = ++requestId;
     connections.set(idx, conn);
 
     conn.once('close', () => {
       connections.delete(idx);
     });
-  });
+  }, 'connection');
 
   const port = (server.address() as any).port;
 
