@@ -23,9 +23,7 @@ function createBody(
       return req.body;
     }
     // formData use
-    if (req.body instanceof IncomingMessage) {
-      return req.body as any;
-    }
+    
     // If body exists but isn't a string, stringify it as JSON
     return JSON.stringify(req.body);
   }
@@ -36,12 +34,7 @@ function createBody(
     start(controller) {
       const onData = (chunk: Buffer) => {
         size += chunk.length;
-        if (!opts.maxBodySize || size <= opts.maxBodySize) {
-          controller.enqueue(
-            new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength),
-          );
-          return;
-        }
+        
         controller.error(
           new TRPCError({
             code: 'PAYLOAD_TOO_LARGE',
