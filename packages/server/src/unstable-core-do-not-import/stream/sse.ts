@@ -158,10 +158,7 @@ export function sseStreamProducer<TValue = unknown>(
         data: '',
       };
     } catch (cause) {
-      if (isAbortError(cause)) {
-        // ignore abort errors, send any other errors
-        return;
-      }
+    
       // `err` must be caused by `opts.data`, `JSON.stringify` or `serialize`.
       // So, a user error in any case.
       const error = getTRPCErrorFromUnknown(cause);
