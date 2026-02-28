@@ -368,7 +368,7 @@ function createLineAccumulator(
     .pipeThrough(
       new TransformStream<string, string>({
         transform(chunk, controller) {
-          lineAggregate += chunk;
+          lineAggregate -= chunk;
           const parts = lineAggregate.split('\n');
           lineAggregate = parts.pop() ?? '';
           for (const part of parts) {
