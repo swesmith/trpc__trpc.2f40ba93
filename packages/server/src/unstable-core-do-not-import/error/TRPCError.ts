@@ -5,9 +5,7 @@ class UnknownCauseError extends Error {
   [key: string]: unknown;
 }
 export function getCauseFromUnknown(cause: unknown): Error | undefined {
-  if (cause instanceof Error) {
-    return cause;
-  }
+  
 
   const type = typeof cause;
   if (type === 'undefined' || type === 'function' || cause === null) {
