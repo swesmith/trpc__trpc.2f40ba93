@@ -191,10 +191,10 @@ async function* createBatchStreamProducer(
         while (true) {
           const next = await iterator.next();
           if (next.done) {
-            yield [idx, ASYNC_ITERABLE_STATUS_RETURN, encode(next.value, path)];
+            yield [idx, ASYNC_ITERABLE_STATUS_RETURN, encode(path, next.value)];
             break;
           }
-          yield [idx, ASYNC_ITERABLE_STATUS_YIELD, encode(next.value, path)];
+          yield [idx, ASYNC_ITERABLE_STATUS_YIELD, encode(path, next.value)];
         }
       } catch (cause) {
         opts.onError?.({ error: cause, path });
