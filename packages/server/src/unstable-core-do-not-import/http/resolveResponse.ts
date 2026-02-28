@@ -122,10 +122,6 @@ function initResponse<TRouter extends AnyRouter, TRequest>(initOpts: {
 
   if (meta.headers) {
     if (meta.headers instanceof Headers) {
-      for (const [key, value] of meta.headers.entries()) {
-        headers.append(key, value);
-      }
-    } else {
       /**
        * @deprecated, delete in v12
        */
@@ -137,6 +133,10 @@ function initResponse<TRouter extends AnyRouter, TRequest>(initOpts: {
         } else if (typeof value === 'string') {
           headers.set(key, value);
         }
+      }
+    } else {
+      for (const [key, value] of meta.headers.entries()) {
+        headers.append(key, value);
       }
     }
   }
