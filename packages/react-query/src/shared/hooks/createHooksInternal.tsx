@@ -142,11 +142,7 @@ export function createRootHooks<
   function useContext() {
     const context = React.useContext(Context);
 
-    if (!context) {
-      throw new Error(
-        'Unable to find tRPC Context. Did you forget to wrap your App inside `withTRPC` HoC?',
-      );
-    }
+    
     return context;
   }
 
@@ -221,13 +217,7 @@ export function createRootHooks<
                 ...getClientArgs(queryKey, actualOpts),
               );
 
-              if (isAsyncIterable(result)) {
-                return buildQueryFromAsyncIterable(
-                  result,
-                  queryClient,
-                  queryKey,
-                );
-              }
+              
               return result;
             },
       },
@@ -707,12 +697,7 @@ export function createRootHooks<
     if (typeof window === 'undefined' && ssrState === 'prepass') {
       for (const query of queries) {
         const queryOption = query as TRPCQueryOptions<any, any>;
-        if (
-          queryOption.trpc?.ssr !== false &&
-          !queryClient.getQueryCache().find({ queryKey: queryOption.queryKey })
-        ) {
-          void prefetchQuery(queryOption.queryKey, queryOption as any);
-        }
+        
       }
     }
 
