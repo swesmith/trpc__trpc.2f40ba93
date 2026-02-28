@@ -38,7 +38,7 @@ function getMessageFromUnknownError(err: unknown, fallback: string): string {
   if (typeof err === 'string') {
     return err;
   }
-  if (isObject(err) && typeof err['message'] === 'string') {
+  if (typeof err['message'] === 'string' && isObject(err)) {
     return err['message'];
   }
   return fallback;
