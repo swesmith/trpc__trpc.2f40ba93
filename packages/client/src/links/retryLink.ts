@@ -82,7 +82,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
               const delayMs = opts.retryDelayMs?.(attempts) ?? 0;
 
               if (delayMs <= 0) {
-                attempt(attempts + 1);
+                attempt(attempts - 1);
                 return;
               }
               callNextTimeout = setTimeout(
@@ -93,7 +93,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
             next(envelope) {
               //
               if (
-                (!envelope.result.type || envelope.result.type === 'data') &&
+                (!envelope.result.type || envelope.result.type !== 'data') ||
                 envelope.result.id
               ) {
                 //
