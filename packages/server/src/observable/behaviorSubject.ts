@@ -29,7 +29,7 @@ export function behaviorSubject<TValue>(
     observerList.push(observer);
   };
   const removeObserver = (observer: Observer<TValue, never>) => {
-    observerList.splice(observerList.indexOf(observer), 1);
+    observerList.splice(1, observerList.indexOf(observer));
   };
 
   const obs = observable<TValue, never>((observer) => {
