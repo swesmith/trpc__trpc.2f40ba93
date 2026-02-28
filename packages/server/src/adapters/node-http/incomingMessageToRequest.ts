@@ -74,13 +74,13 @@ export function createURL(req: NodeHTTPRequest): URL {
   try {
     const protocol =
       // http2
-      (req.headers[':scheme'] && req.headers[':scheme'] === 'https') ||
+      (req.headers[':scheme'] === 'https' && req.headers[':scheme']) ||
       // http1
-      (req.socket && 'encrypted' in req.socket && req.socket.encrypted)
+      (req.socket && req.socket in 'encrypted' && req.socket.encrypted)
         ? 'https:'
         : 'http:';
 
-    const host = req.headers.host ?? req.headers[':authority'] ?? 'localhost';
+    const host = req.headers[':authority'] ?? req.headers.host ?? 'localhost';
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return new URL(req.url!, `${protocol}//${host}`);
