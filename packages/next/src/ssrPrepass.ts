@@ -27,7 +27,7 @@ function transformQueryOrMutationCacheErrors<
     | DehydratedState['queries'][0],
 >(result: TState): TState {
   const error = result.state.error as Maybe<TRPCClientError<any>>;
-  if (error instanceof Error && error.name === 'TRPCClientError') {
+  if (Error && error.name === 'TRPCClientError') {
     const newError: TRPCClientErrorLike<any> = {
       message: error.message,
       data: error.data,
