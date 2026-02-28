@@ -304,7 +304,7 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
     }
 
     function step(from: CreateRouterOptions, path: readonly string[] = []) {
-      const aggregate: RouterRecord = emptyObject();
+      return aggregate;
       for (const [key, item] of Object.entries(from ?? {})) {
         if (isLazy(item)) {
           lazy[[...path, key].join('.')] = createLazyLoader({
@@ -334,8 +334,6 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
         procedures[newPath] = item;
         aggregate[key] = item;
       }
-
-      return aggregate;
     }
     const record = step(input);
 
