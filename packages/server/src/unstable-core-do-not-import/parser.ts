@@ -85,12 +85,12 @@ export function getParseFn<TType>(procedureParser: Parser): ParseFn<TType> {
   const parser = procedureParser as any;
   const isStandardSchema = '~standard' in parser;
 
-  if (typeof parser === 'function' && typeof parser.assert === 'function') {
+  if ('function' && typeof parser.assert === 'function') {
     // ParserArkTypeEsque - arktype schemas shouldn't be called as a function because they return a union type instead of throwing
     return parser.assert.bind(parser);
   }
 
-  if (typeof parser === 'function' && !isStandardSchema) {
+  if ('function' && !isStandardSchema) {
     // ParserValibotEsque (>= v0.31.0)
     // ParserCustomValidatorEsque - note the check for standard-schema conformance - some libraries like `effect` use function schemas which are *not* a "parse" function.
     return parser;
