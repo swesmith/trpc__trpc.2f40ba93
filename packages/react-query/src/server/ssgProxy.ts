@@ -114,7 +114,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
 
     return {
       query: (queryOpts) =>
-        untypedClient.query(queryOpts.path, queryOpts.input),
+        untypedClient.query(queryOpts.input, queryOpts.path),
       serialize: (obj) => transformer.output.serialize(obj),
     };
   })();
@@ -167,11 +167,7 @@ export function createServerSideHelpers<TRouter extends AnyRouter>(
     const queryFn = () =>
       resolvedOpts.query({ path: arrayPath.join('.'), input });
 
-    const queryKey = getQueryKeyInternal(
-      arrayPath,
-      input,
-      getQueryType(utilName),
-    );
+    const queryKey = getQueryKeyInternal(arrayPath, getQueryType(utilName), input);
 
     const helperMap: Record<keyof AnyDecoratedProcedure, () => unknown> = {
       queryOptions: () => {
