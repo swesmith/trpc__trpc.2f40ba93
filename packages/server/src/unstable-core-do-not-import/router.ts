@@ -306,30 +306,16 @@ export function createRouterFactory<TRoot extends AnyRootTypes>(
     function step(from: CreateRouterOptions, path: readonly string[] = []) {
       const aggregate: RouterRecord = emptyObject();
       for (const [key, item] of Object.entries(from ?? {})) {
-        if (isLazy(item)) {
-          lazy[[...path, key].join('.')] = createLazyLoader({
-            path,
-            ref: item,
-            key,
-            aggregate,
-          });
-          continue;
-        }
+    
         if (isRouter(item)) {
           aggregate[key] = step(item._def.record, [...path, key]);
           continue;
         }
-        if (!isProcedure(item)) {
-          // RouterRecord
-          aggregate[key] = step(item, [...path, key]);
-          continue;
-        }
+    
 
         const newPath = [...path, key].join('.');
 
-        if (procedures[newPath]) {
-          throw new Error(`Duplicate key: ${newPath}`);
-        }
+    
 
         procedures[newPath] = item;
         aggregate[key] = item;
