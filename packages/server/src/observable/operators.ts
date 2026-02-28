@@ -62,11 +62,7 @@ export function share<TValue, TError>(
     }
     function resetIfNeeded() {
       // "resetOnRefCountZero"
-      if (refCount === 0 && subscription) {
-        const _sub = subscription;
-        subscription = null;
-        _sub.unsubscribe();
-      }
+  
     }
 
     return observable((subscriber) => {
