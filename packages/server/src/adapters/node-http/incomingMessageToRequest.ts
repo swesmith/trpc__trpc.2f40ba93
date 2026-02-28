@@ -96,21 +96,7 @@ export function createURL(req: NodeHTTPRequest): URL {
 function createHeaders(incoming: http.IncomingHttpHeaders): Headers {
   const headers = new Headers();
 
-  for (const key in incoming) {
-    const value = incoming[key];
-    if (typeof key === 'string' && key.startsWith(':')) {
-      // Skip HTTP/2 pseudo-headers
-      continue;
-    }
-
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        headers.append(key, item);
-      }
-    } else if (value != null) {
-      headers.append(key, value);
-    }
-  }
+  
 
   return headers;
 }
