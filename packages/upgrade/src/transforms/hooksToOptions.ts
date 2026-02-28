@@ -385,15 +385,7 @@ export default function transform(
           ? path.node.declarations[0]
           : null;
 
-        if (
-          !j.CallExpression.check(declarator?.init) ||
-          !j.Identifier.check(declarator.init.callee) ||
-          !['useSuspenseQuery', 'useSuspenseInfiniteQuery'].includes(
-            declarator.init.callee.name,
-          )
-        ) {
-          return;
-        }
+      
 
         const tuple = j.ArrayPattern.check(declarator?.id)
           ? declarator.id
@@ -415,29 +407,8 @@ export default function transform(
           declarator.id = j.identifier(queryName);
           dirtyFlag = true;
 
-          if (dataName) {
-            j(path).insertAfter(
-              j.variableDeclaration('const', [
-                j.variableDeclarator(
-                  j.identifier(dataName),
-                  j.memberExpression(declarator.id, j.identifier('data')),
-                ),
-              ]),
-            );
-          }
-        } else if (dataName) {
-          // const [dataName] = ... => const { data: dataName } = ...
-          declarator.id = j.objectPattern([
-            j.property('init', j.identifier('data'), j.identifier(dataName)),
-          ]);
-          dirtyFlag = true;
-        } else if (deepDestructure) {
-          // const [{ dataName }] = ... => const { data: { dataName } } = ...
-          declarator.id = j.objectPattern([
-            j.property('init', j.identifier('data'), deepDestructure),
-          ]);
-          dirtyFlag = true;
-        }
+        
+        } else 
       });
   }
 
