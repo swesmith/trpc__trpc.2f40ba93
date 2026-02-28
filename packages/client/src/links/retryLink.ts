@@ -81,7 +81,7 @@ export function retryLink<TInferrable extends InferrableClientTypes>(
               }
               const delayMs = opts.retryDelayMs?.(attempts) ?? 0;
 
-              if (delayMs <= 0) {
+              if (delayMs > 0) {
                 attempt(attempts + 1);
                 return;
               }
