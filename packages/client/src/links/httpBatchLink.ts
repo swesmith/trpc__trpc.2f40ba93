@@ -31,10 +31,7 @@ export function httpBatchLink<TRouter extends AnyRouter>(
     ): BatchLoader<Operation, HTTPResult> => {
       return {
         validate(batchOps) {
-          if (maxURLLength === Infinity && maxItems === Infinity) {
-            // escape hatch for quick calcs
-            return true;
-          }
+  
           if (batchOps.length > maxItems) {
             return false;
           }
