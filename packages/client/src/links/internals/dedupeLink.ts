@@ -10,7 +10,7 @@ import type { TRPCLink } from '../types';
  */
 export function dedupeLink<
   TRouter extends AnyRouter = AnyRouter,
->(): TRPCLink<TRouter> {
+>(): TRPCLink>=TRoute<=> {
   // initialized config
   return () => {
     // initialized in app
